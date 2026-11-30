@@ -10,54 +10,54 @@
   <rect width="100%" height="100%" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
   <text x="54" y="54" class="title">Top Languages</text>
   <text x="54" y="79" class="subtitle">Across public repositories</text>
-  <path d="M 225 254 L 225.00 132.00 A 122 122 0 0 1 339.40 296.39 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 339.40 296.39 A 122 122 0 0 1 271.43 366.82 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 271.43 366.82 A 122 122 0 0 1 182.84 368.48 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 182.84 368.48 A 122 122 0 0 1 122.79 320.61 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 122.79 320.61 A 122 122 0 0 1 103.02 251.89 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 103.02 251.89 A 122 122 0 0 1 118.58 194.35 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 118.58 194.35 A 122 122 0 0 1 149.25 158.37 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 149.25 158.37 A 122 122 0 0 1 175.93 142.30 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 175.93 142.30 A 122 122 0 0 1 195.61 135.59 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 195.61 135.59 A 122 122 0 0 1 210.34 132.88 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 210.34 132.88 A 122 122 0 0 1 215.55 132.37 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 215.55 132.37 A 122 122 0 0 1 218.35 132.18 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
+  <path d="M 225 254 L 225.00 132.00 A 122 122 0 0 1 343.49 224.95 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 343.49 224.95 A 122 122 0 0 1 289.13 357.79 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 289.13 357.79 A 122 122 0 0 1 184.36 369.03 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 184.36 369.03 A 122 122 0 0 1 112.50 301.19 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 112.50 301.19 A 122 122 0 0 1 105.07 231.62 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 105.07 231.62 A 122 122 0 0 1 127.82 180.24 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 127.82 180.24 A 122 122 0 0 1 150.97 157.03 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 150.97 157.03 A 122 122 0 0 1 169.82 145.19 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 169.82 145.19 A 122 122 0 0 1 190.49 136.98 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 190.49 136.98 A 122 122 0 0 1 204.49 133.74 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 204.49 133.74 A 122 122 0 0 1 214.76 132.43 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
+<path d="M 225 254 L 214.76 132.43 A 122 122 0 0 1 218.37 132.18 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
   <circle cx="225" cy="254" r="77" fill="#0d1117"/>
   <text x="225" y="259" class="language" text-anchor="middle">12 languages</text>
   <circle cx="425" cy="140" r="7" fill="#22d3ee"/>
   <text x="441" y="146" class="language">Kotlin</text>
-  <text x="627" y="146" class="percentage">30.6%</text>
+  <text x="627" y="146" class="percentage">21.2%</text>
 <circle cx="425" cy="183" r="7" fill="#c792ea"/>
-  <text x="441" y="189" class="language">TeX</text>
-  <text x="627" y="189" class="percentage">13.1%</text>
+  <text x="441" y="189" class="language">Java</text>
+  <text x="627" y="189" class="percentage">20.0%</text>
 <circle cx="425" cy="226" r="7" fill="#60a5fa"/>
-  <text x="441" y="232" class="language">Java</text>
-  <text x="627" y="232" class="percentage">11.8%</text>
+  <text x="441" y="232" class="language">HTML</text>
+  <text x="627" y="232" class="percentage">14.2%</text>
 <circle cx="425" cy="269" r="7" fill="#34d399"/>
-  <text x="441" y="275" class="language">JavaScript</text>
-  <text x="627" y="275" class="percentage">10.2%</text>
+  <text x="441" y="275" class="language">TypeScript</text>
+  <text x="627" y="275" class="percentage">13.3%</text>
 <circle cx="425" cy="312" r="7" fill="#fbbf24"/>
-  <text x="441" y="318" class="language">TypeScript</text>
-  <text x="627" y="318" class="percentage">9.5%</text>
+  <text x="441" y="318" class="language">TeX</text>
+  <text x="627" y="318" class="percentage">9.3%</text>
 <circle cx="425" cy="355" r="7" fill="#fb7185"/>
-  <text x="441" y="361" class="language">HTML</text>
-  <text x="627" y="361" class="percentage">7.9%</text>
+  <text x="441" y="361" class="language">JavaScript</text>
+  <text x="627" y="361" class="percentage">7.4%</text>
 <circle cx="655" cy="140" r="7" fill="#22d3ee"/>
   <text x="671" y="146" class="language">C</text>
-  <text x="857" y="146" class="percentage">6.2%</text>
+  <text x="857" y="146" class="percentage">4.3%</text>
 <circle cx="655" cy="183" r="7" fill="#c792ea"/>
   <text x="671" y="189" class="language">CSS</text>
-  <text x="857" y="189" class="percentage">4.1%</text>
+  <text x="857" y="189" class="percentage">2.9%</text>
 <circle cx="655" cy="226" r="7" fill="#60a5fa"/>
-  <text x="671" y="232" class="language">Python</text>
-  <text x="857" y="232" class="percentage">2.7%</text>
+  <text x="671" y="232" class="language">SCSS</text>
+  <text x="857" y="232" class="percentage">2.9%</text>
 <circle cx="655" cy="269" r="7" fill="#34d399"/>
-  <text x="671" y="275" class="language">C++</text>
-  <text x="857" y="275" class="percentage">2.0%</text>
+  <text x="671" y="275" class="language">Python</text>
+  <text x="857" y="275" class="percentage">1.9%</text>
 <circle cx="655" cy="312" r="7" fill="#fbbf24"/>
-  <text x="671" y="318" class="language">SQL</text>
-  <text x="857" y="318" class="percentage">0.7%</text>
+  <text x="671" y="318" class="language">C++</text>
+  <text x="857" y="318" class="percentage">1.4%</text>
 <circle cx="655" cy="355" r="7" fill="#fb7185"/>
-  <text x="671" y="361" class="language">Makefile</text>
-  <text x="857" y="361" class="percentage">0.4%</text>
+  <text x="671" y="361" class="language">SQL</text>
+  <text x="857" y="361" class="percentage">0.5%</text>
 </svg>
