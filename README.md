@@ -73,7 +73,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Devicers - Android Tech Review App <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
-🏆 **1st Place - Mobile Development - Pontificia Universidad Javeriana**
+🏆 **1st Place - Mobile Development - Best Project - Pontificia Universidad Javeriana**
 
 Our team developed Devicers over 6 months and won for its functionality, UI/UX, and features with business value.
 
@@ -84,7 +84,7 @@ Our team developed Devicers over 6 months and won for its functionality, UI/UX, 
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Atlan Suites - Hotel Management Platform <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
-🏆 **1st Place - Web Development - Pontificia Universidad Javeriana**
+🏆 **1st Place - Web Development - Best Project - Pontificia Universidad Javeriana**
 
 Our team developed Atlan Suites over 6 months and won for its functionality, UI/UX, and features with business value.
 
