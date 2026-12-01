@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
 <title id="title">CarefreeHarp — Daniel Ramírez</title>
-<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. A red comet streaks behind the lettering and rings. Comet passes and horizontal interference recur at varying intervals of four to seven seconds.</desc>
+<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. Three red comets streak behind the lettering and rings. Comet passes and horizontal interference recur at varying intervals of four to seven seconds.</desc>
 <defs>
   <linearGradient id="sky" x2=".88" y2="1"><stop stop-color="#120a1a"/><stop offset=".32" stop-color="#360c24"/><stop offset=".58" stop-color="#661025"/><stop offset="1" stop-color="#170b1c"/></linearGradient>
   <radialGradient id="fire"><stop stop-color="#ff7544" stop-opacity=".93"/><stop offset=".24" stop-color="#ff3b35" stop-opacity=".63"/><stop offset=".65" stop-color="#d81238" stop-opacity=".26"/><stop offset="1" stop-color="#a20033" stop-opacity="0"/></radialGradient>
@@ -19,6 +19,12 @@
     <stop offset=".34" stop-color="#ff263f" stop-opacity=".45"/>
     <stop offset="1" stop-color="#bc0c39" stop-opacity="0"/>
   </radialGradient>
+  <g id="comet-art">
+    <path d="M0-7C39-8 108-4 174 0C104 5 37 10 0 7Z" fill="url(#comet-tail)" opacity=".36"/>
+    <path d="M0-2.8C38-3.8 116-1.9 168 0C115 1.4 38 3.6 0 2.8Z" fill="url(#comet-tail)"/>
+    <ellipse rx="17" ry="11" fill="url(#comet-halo)"/>
+    <ellipse rx="5.4" ry="2.8" fill="#ff927e"/>
+  </g>
   <clipPath id="upper"><rect x="-174" y="-174" width="348" height="174"/></clipPath>
   <clipPath id="lower"><rect x="-174" y="0" width="348" height="174"/></clipPath>
   <radialGradient id="penumbra"><stop stop-color="#260817" stop-opacity=".91"/><stop offset=".61" stop-color="#31091e" stop-opacity=".65"/><stop offset="1" stop-color="#3c0d27" stop-opacity="0"/></radialGradient>
@@ -249,7 +255,7 @@
   .halo { animation: breathe 4s ease-in-out infinite alternate }
   @keyframes breathe { from { opacity:.48 } to { opacity:1 } }
   .comet { transform-origin:0 0; transform:translateX(820px);
-           animation:comet-pass var(--effects-loop) linear infinite }
+           animation:var(--comet-path,comet-pass) var(--effects-loop) linear infinite }
   /* Each flight holds its heading. Steps change the heading while the comet is offscreen. */
   @keyframes comet-pass {
     0%,100% { transform:translateX(820px); animation-timing-function:step-end }
@@ -285,6 +291,76 @@
     94.08109% { transform:rotate(279.8deg) translate(-820px,-129.3px); animation-timing-function:step-end }
     97.66484% { transform:rotate(340.8deg) translate(820px,-22.6px) }
     98.97166% { transform:rotate(340.8deg) translate(-820px,-22.6px); animation-timing-function:step-end }
+  }
+  @keyframes comet-pass-two {
+    0%,100% { transform:translateX(820px); animation-timing-function:step-end }
+    5.38909% { transform:rotate(335.8deg) translate(820px,-135.7px) }
+    6.69591% { transform:rotate(335.8deg) translate(-820px,-135.7px); animation-timing-function:step-end }
+    11.12102% { transform:rotate(165.9deg) translate(820px,-129.4px) }
+    12.42784% { transform:rotate(165.9deg) translate(-820px,-129.4px); animation-timing-function:step-end }
+    16.78071% { transform:rotate(86.2deg) translate(820px,8.5px) }
+    18.08753% { transform:rotate(86.2deg) translate(-820px,8.5px); animation-timing-function:step-end }
+    23.28037% { transform:rotate(324.0deg) translate(820px,115.3px) }
+    24.58718% { transform:rotate(324.0deg) translate(-820px,115.3px); animation-timing-function:step-end }
+    29.94512% { transform:rotate(199.4deg) translate(820px,-65.0px) }
+    31.25194% { transform:rotate(199.4deg) translate(-820px,-65.0px); animation-timing-function:step-end }
+    35.87801% { transform:rotate(142.4deg) translate(820px,-188.8px) }
+    37.18482% { transform:rotate(142.4deg) translate(-820px,-188.8px); animation-timing-function:step-end }
+    40.88926% { transform:rotate(216.8deg) translate(820px,-53.4px) }
+    42.19608% { transform:rotate(216.8deg) translate(-820px,-53.4px); animation-timing-function:step-end }
+    45.98701% { transform:rotate(289.7deg) translate(820px,45.5px) }
+    47.29383% { transform:rotate(289.7deg) translate(-820px,45.5px); animation-timing-function:step-end }
+    50.96509% { transform:rotate(130.8deg) translate(820px,-68.9px) }
+    52.27191% { transform:rotate(130.8deg) translate(-820px,-68.9px); animation-timing-function:step-end }
+    58.12247% { transform:rotate(305.9deg) translate(820px,66.3px) }
+    59.42928% { transform:rotate(305.9deg) translate(-820px,66.3px); animation-timing-function:step-end }
+    65.4245% { transform:rotate(65.6deg) translate(820px,-148.1px) }
+    66.73132% { transform:rotate(65.6deg) translate(-820px,-148.1px); animation-timing-function:step-end }
+    71.93437% { transform:rotate(5.9deg) translate(820px,97.0px) }
+    73.24118% { transform:rotate(5.9deg) translate(-820px,97.0px); animation-timing-function:step-end }
+    78.83294% { transform:rotate(264.5deg) translate(820px,37.9px) }
+    80.13976% { transform:rotate(264.5deg) translate(-820px,37.9px); animation-timing-function:step-end }
+    85.02367% { transform:rotate(30.0deg) translate(820px,-184.7px) }
+    86.33049% { transform:rotate(30.0deg) translate(-820px,-184.7px); animation-timing-function:step-end }
+    92.79266% { transform:rotate(237.9deg) translate(820px,22.9px) }
+    94.09947% { transform:rotate(237.9deg) translate(-820px,22.9px); animation-timing-function:step-end }
+    97.53332% { transform:rotate(104.3deg) translate(820px,-101.6px) }
+    98.84014% { transform:rotate(104.3deg) translate(-820px,-101.6px); animation-timing-function:step-end }
+  }
+  @keyframes comet-pass-three {
+    0%,100% { transform:translateX(820px); animation-timing-function:step-end }
+    5.45745% { transform:rotate(169.3deg) translate(820px,-117.5px) }
+    6.76427% { transform:rotate(169.3deg) translate(-820px,-117.5px); animation-timing-function:step-end }
+    11.26726% { transform:rotate(193.3deg) translate(820px,-78.6px) }
+    12.57408% { transform:rotate(193.3deg) translate(-820px,-78.6px); animation-timing-function:step-end }
+    19.14857% { transform:rotate(231.3deg) translate(820px,-113.3px) }
+    20.45538% { transform:rotate(231.3deg) translate(-820px,-113.3px); animation-timing-function:step-end }
+    24.46762% { transform:rotate(305.6deg) translate(820px,-41.5px) }
+    25.77444% { transform:rotate(305.6deg) translate(-820px,-41.5px); animation-timing-function:step-end }
+    29.95953% { transform:rotate(208.7deg) translate(820px,-37.3px) }
+    31.26635% { transform:rotate(208.7deg) translate(-820px,-37.3px); animation-timing-function:step-end }
+    36.93665% { transform:rotate(6.4deg) translate(820px,-4.3px) }
+    38.24347% { transform:rotate(6.4deg) translate(-820px,-4.3px); animation-timing-function:step-end }
+    43.05643% { transform:rotate(264.7deg) translate(820px,-119.0px) }
+    44.36325% { transform:rotate(264.7deg) translate(-820px,-119.0px); animation-timing-function:step-end }
+    47.69914% { transform:rotate(30.9deg) translate(820px,22.0px) }
+    49.00596% { transform:rotate(30.9deg) translate(-820px,22.0px); animation-timing-function:step-end }
+    53.47902% { transform:rotate(100.2deg) translate(820px,-85.7px) }
+    54.78584% { transform:rotate(100.2deg) translate(-820px,-85.7px); animation-timing-function:step-end }
+    59.25341% { transform:rotate(48.8deg) translate(820px,-102.9px) }
+    60.56022% { transform:rotate(48.8deg) translate(-820px,-102.9px); animation-timing-function:step-end }
+    66.60078% { transform:rotate(166.6deg) translate(820px,136.3px) }
+    67.9076% { transform:rotate(166.6deg) translate(-820px,136.3px); animation-timing-function:step-end }
+    71.33884% { transform:rotate(143.4deg) translate(820px,-89.0px) }
+    72.64566% { transform:rotate(143.4deg) translate(-820px,-89.0px); animation-timing-function:step-end }
+    77.21352% { transform:rotate(79.8deg) translate(820px,-14.6px) }
+    78.52034% { transform:rotate(79.8deg) translate(-820px,-14.6px); animation-timing-function:step-end }
+    84.69367% { transform:rotate(276.6deg) translate(820px,61.9px) }
+    86.00049% { transform:rotate(276.6deg) translate(-820px,61.9px); animation-timing-function:step-end }
+    90.29828% { transform:rotate(316.8deg) translate(820px,50.1px) }
+    91.6051% { transform:rotate(316.8deg) translate(-820px,50.1px); animation-timing-function:step-end }
+    97.99395% { transform:rotate(126.2deg) translate(820px,-38.9px) }
+    99.30077% { transform:rotate(126.2deg) translate(-820px,-38.9px); animation-timing-function:step-end }
   }
   @media (prefers-reduced-motion:reduce) {
     .tilt,.front,.rear,.edge { animation-play-state:paused }
@@ -417,12 +493,9 @@
 
   <ellipse cx="540" cy="304" rx="170" ry="134" fill="url(#penumbra)"/>
   <g transform="translate(540 224)">
-    <g class="comet">
-      <path d="M0-7C39-8 108-4 174 0C104 5 37 10 0 7Z" fill="url(#comet-tail)" opacity=".36"/>
-      <path d="M0-2.8C38-3.8 116-1.9 168 0C115 1.4 38 3.6 0 2.8Z" fill="url(#comet-tail)"/>
-      <ellipse rx="17" ry="11" fill="url(#comet-halo)"/>
-      <ellipse rx="5.4" ry="2.8" fill="#ff927e"/>
-    </g>
+    <use class="comet" xlink:href="#comet-art"/>
+    <use class="comet" style="--comet-path:comet-pass-two" xlink:href="#comet-art"/>
+    <use class="comet" style="--comet-path:comet-pass-three" xlink:href="#comet-art"/>
   </g>
   <g transform="translate(540 304)" style="--turn:calc(18s / 1.15)">
     <g transform="scale(2.42)" aria-label="&lt;/&gt;">
