@@ -13,89 +13,89 @@
   <rect x="1" y="1" width="338" height="198" rx="5" fill="#490e24" stroke="#bb4055"/>
   <text x="15" y="28" fill="#fff0d4" font-size="21" font-weight="700">Top Languages</text>
   <text x="15" y="43" fill="#ffe1d8" font-size="10.5">Across public repositories</text>
-  <text x="324" y="26" text-anchor="end" fill="#f4d486" font-size="10.5">12 languages</text>
+  <text x="324" y="26" text-anchor="end" fill="#ff846f" font-size="10.5">12 languages</text>
   <g transform="translate(15 64)">
     <title>Kotlin · 21.2%</title>
     <text class="label" y="0">Kotlin</text>
     <text class="value" x="147" y="0">21.2%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="147.00" height="4" rx="2" fill="#ff9973"/>
+    <rect class="bar" y="5" width="147.00" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(15 87)">
     <title>Java · 20.0%</title>
     <text class="label" y="0">Java</text>
     <text class="value" x="147" y="0">20.0%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="138.98" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="138.98" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(15 110)">
     <title>HTML · 14.2%</title>
     <text class="label" y="0">HTML</text>
     <text class="value" x="147" y="0">14.2%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="98.68" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="98.68" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(15 133)">
     <title>TypeScript · 13.3%</title>
     <text class="label" y="0">TypeScript</text>
     <text class="value" x="147" y="0">13.3%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="92.16" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="92.16" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(15 156)">
     <title>TeX · 9.3%</title>
     <text class="label" y="0">TeX</text>
     <text class="value" x="147" y="0">9.3%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="64.28" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="64.28" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(15 179)">
     <title>JavaScript · 7.4%</title>
     <text class="label" y="0">JavaScript</text>
     <text class="value" x="147" y="0">7.4%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="51.35" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="51.35" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 64)">
     <title>C · 4.3%</title>
     <text class="label" y="0">C</text>
     <text class="value" x="147" y="0">4.3%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="29.77" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="29.77" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 87)">
     <title>CSS · 2.9%</title>
     <text class="label" y="0">CSS</text>
     <text class="value" x="147" y="0">2.9%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="20.20" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="20.20" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 110)">
     <title>SCSS · 2.9%</title>
     <text class="label" y="0">SCSS</text>
     <text class="value" x="147" y="0">2.9%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="20.17" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="20.17" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 133)">
     <title>Python · 1.9%</title>
     <text class="label" y="0">Python</text>
     <text class="value" x="147" y="0">1.9%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="13.03" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="13.03" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 156)">
     <title>C++ · 1.4%</title>
     <text class="label" y="0">C++</text>
     <text class="value" x="147" y="0">1.4%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="9.38" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="9.38" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 179)">
     <title>SQL · 0.5%</title>
     <text class="label" y="0">SQL</text>
     <text class="value" x="147" y="0">0.5%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="3.28" height="4" rx="2" fill="#ff5264"/>
+    <rect class="bar" y="5" width="3.28" height="4" rx="2" fill="#ff846f"/>
   </g>
 </svg>

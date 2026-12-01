@@ -17,20 +17,20 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Web &amp; Mobile Development <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Angular" src="https://img.shields.io/badge/Angular-F4CA52?style=for-the-badge&amp;logo=angular&amp;logoColor=392909" />
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-F4CA52?style=for-the-badge&amp;logo=springboot&amp;logoColor=392909" />
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-F4CA52?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=392909" />
-  <img alt="Android" src="https://img.shields.io/badge/Android-F4CA52?style=for-the-badge&amp;logo=android&amp;logoColor=392909" />
-  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-F4CA52?style=for-the-badge&amp;logo=firebase&amp;logoColor=392909" />
+  <img alt="Angular" src="https://img.shields.io/badge/Angular-A92038?style=for-the-badge&amp;logo=angular&amp;logoColor=F4CA52" />
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-A92038?style=for-the-badge&amp;logo=springboot&amp;logoColor=F4CA52" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-A92038?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=F4CA52" />
+  <img alt="Android" src="https://img.shields.io/badge/Android-A92038?style=for-the-badge&amp;logo=android&amp;logoColor=F4CA52" />
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F4CA52" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Data, Analytics &amp; Automation <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-Data%20Analysis-275044?style=for-the-badge&amp;labelColor=275044&amp;logo=python&amp;logoColor=CBE0B2" />
-  <img alt="Microsoft Excel" src="https://img.shields.io/badge/Microsoft%20Excel-275044?style=for-the-badge&amp;logo=microsoftexcel&amp;logoColor=CBE0B2" />
-  <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-275044?style=for-the-badge&amp;logo=mathworks&amp;logoColor=CBE0B2" />
-  <img alt="Advanced SQL" src="https://img.shields.io/badge/Advanced%20SQL-275044?style=for-the-badge&amp;logo=postgresql&amp;logoColor=CBE0B2" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-Data%20Analysis-A92038?style=for-the-badge&amp;labelColor=A92038&amp;logo=python&amp;logoColor=F4CA52" />
+  <img alt="Microsoft Excel" src="https://img.shields.io/badge/Microsoft%20Excel-A92038?style=for-the-badge&amp;logo=microsoftexcel&amp;logoColor=F4CA52" />
+  <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-A92038?style=for-the-badge&amp;logo=mathworks&amp;logoColor=F4CA52" />
+  <img alt="Advanced SQL" src="https://img.shields.io/badge/Advanced%20SQL-A92038?style=for-the-badge&amp;logo=postgresql&amp;logoColor=F4CA52" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Web &amp; Mobile Testing and Deployment <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
@@ -39,31 +39,31 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
   <img alt="Unit Testing" src="https://img.shields.io/badge/Unit%20Testing-A92038?style=for-the-badge" />
   <img alt="Integration Testing" src="https://img.shields.io/badge/Integration%20Testing-A92038?style=for-the-badge" />
   <img alt="E2E Testing" src="https://img.shields.io/badge/E2E%20Testing-A92038?style=for-the-badge" />
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-A92038?style=for-the-badge&amp;logo=githubactions&amp;logoColor=F6D789" />
-  <img alt="Firebase Hosting" src="https://img.shields.io/badge/Firebase%20Hosting-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F6D789" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-A92038?style=for-the-badge&amp;logo=docker&amp;logoColor=F6D789" />
-  <img alt="Render" src="https://img.shields.io/badge/Render-A92038?style=for-the-badge&amp;logo=render&amp;logoColor=F6D789" />
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-A92038?style=for-the-badge&amp;logo=supabase&amp;logoColor=F6D789" />
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-A92038?style=for-the-badge&amp;logo=githubactions&amp;logoColor=F4CA52" />
+  <img alt="Firebase Hosting" src="https://img.shields.io/badge/Firebase%20Hosting-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F4CA52" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-A92038?style=for-the-badge&amp;logo=docker&amp;logoColor=F4CA52" />
+  <img alt="Render" src="https://img.shields.io/badge/Render-A92038?style=for-the-badge&amp;logo=render&amp;logoColor=F4CA52" />
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-A92038?style=for-the-badge&amp;logo=supabase&amp;logoColor=F4CA52" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Programming Languages <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-A92038?style=for-the-badge&amp;logo=python&amp;logoColor=FFE8D8" />
-  <img alt="C" src="https://img.shields.io/badge/C-A92038?style=for-the-badge&amp;logo=c&amp;logoColor=FFE8D8" />
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-A92038?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=FFE8D8" />
-  <img alt="Java" src="https://img.shields.io/badge/Java-A92038?style=for-the-badge&amp;logo=openjdk&amp;logoColor=FFE8D8" />
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-A92038?style=for-the-badge&amp;logo=html5&amp;logoColor=FFE8D8" />
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-A92038?style=for-the-badge&amp;logo=css3&amp;logoColor=FFE8D8" />
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-A92038?style=for-the-badge&amp;logo=kotlin&amp;logoColor=FFE8D8" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-A92038?style=for-the-badge&amp;logo=typescript&amp;logoColor=FFE8D8" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-A92038?style=for-the-badge&amp;logo=python&amp;logoColor=F4CA52" />
+  <img alt="C" src="https://img.shields.io/badge/C-A92038?style=for-the-badge&amp;logo=c&amp;logoColor=F4CA52" />
+  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-A92038?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=F4CA52" />
+  <img alt="Java" src="https://img.shields.io/badge/Java-A92038?style=for-the-badge&amp;logo=openjdk&amp;logoColor=F4CA52" />
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-A92038?style=for-the-badge&amp;logo=html5&amp;logoColor=F4CA52" />
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-A92038?style=for-the-badge&amp;logo=css3&amp;logoColor=F4CA52" />
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-A92038?style=for-the-badge&amp;logo=kotlin&amp;logoColor=F4CA52" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-A92038?style=for-the-badge&amp;logo=typescript&amp;logoColor=F4CA52" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Version Control &amp; Collaboration <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Git" src="https://img.shields.io/badge/Git-A92038?style=for-the-badge&amp;logo=git&amp;logoColor=FFE8D8" />
-  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-A92038?style=for-the-badge&amp;logo=github&amp;logoColor=FFE8D8" />
+  <img alt="Git" src="https://img.shields.io/badge/Git-A92038?style=for-the-badge&amp;logo=git&amp;logoColor=F4CA52" />
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-A92038?style=for-the-badge&amp;logo=github&amp;logoColor=F4CA52" />
 </p>
 
 - I have worked on and deployed several projects using a production branch, a development branch, and separate feature branches.
@@ -74,11 +74,11 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 <p align="center">
   <img width="374" height="220" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=CarefreeHarp&amp;theme=github_dark&amp;bg_color=490E24&amp;border_color=BB4055&amp;icon_color=FF846F&amp;title_color=FFF0D4&amp;text_color=FFE1D8" alt="GitHub statistics" />
-  <img width="374" height="220" src="assets/top-languages.svg" alt="Top Languages" />
+  <img width="374" height="220" src="assets/language-breakdown.svg" alt="Top Languages" />
 </p>
 
 <p align="center">
-  <img width="752" src="assets/repository-history.svg" alt="Public repositories created per quarter over the last three years, excluding forks" />
+  <img width="752" src="assets/contribution-calendar.svg" alt="Daily GitHub contributions over the last 26 weeks" />
 </p>
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Knowledge <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
