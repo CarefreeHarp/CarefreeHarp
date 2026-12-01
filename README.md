@@ -27,23 +27,24 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Data, Analytics &amp; Automation <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-Data%20Analysis-A92038?style=for-the-badge&amp;labelColor=A92038&amp;logo=python&amp;logoColor=F4CA52" />
-  <img alt="Microsoft Excel" src="https://img.shields.io/badge/Microsoft%20Excel-A92038?style=for-the-badge&amp;logo=microsoftexcel&amp;logoColor=F4CA52" />
-  <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-A92038?style=for-the-badge&amp;logo=mathworks&amp;logoColor=F4CA52" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-A92038?style=for-the-badge&amp;logo=python&amp;logoColor=F4CA52" />
   <img alt="Advanced SQL" src="https://img.shields.io/badge/Advanced%20SQL-A92038?style=for-the-badge&amp;logo=postgresql&amp;logoColor=F4CA52" />
+  <img alt="Data Analysis" src="https://img.shields.io/badge/Data%20Analysis-A92038?style=for-the-badge" />
+  <img alt="Microsoft Excel" src="https://img.shields.io/badge/Microsoft%20Excel-A92038?style=for-the-badge" />
+  <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-A92038?style=for-the-badge" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Web &amp; Mobile Testing and Deployment <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
 <p align="center">
-  <img alt="Unit Testing" src="https://img.shields.io/badge/Unit%20Testing-A92038?style=for-the-badge" />
-  <img alt="Integration Testing" src="https://img.shields.io/badge/Integration%20Testing-A92038?style=for-the-badge" />
-  <img alt="E2E Testing" src="https://img.shields.io/badge/E2E%20Testing-A92038?style=for-the-badge" />
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-A92038?style=for-the-badge&amp;logo=githubactions&amp;logoColor=F4CA52" />
   <img alt="Firebase Hosting" src="https://img.shields.io/badge/Firebase%20Hosting-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F4CA52" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-A92038?style=for-the-badge&amp;logo=docker&amp;logoColor=F4CA52" />
   <img alt="Render" src="https://img.shields.io/badge/Render-A92038?style=for-the-badge&amp;logo=render&amp;logoColor=F4CA52" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-A92038?style=for-the-badge&amp;logo=supabase&amp;logoColor=F4CA52" />
+  <img alt="Unit Testing" src="https://img.shields.io/badge/Unit%20Testing-A92038?style=for-the-badge" />
+  <img alt="Integration Testing" src="https://img.shields.io/badge/Integration%20Testing-A92038?style=for-the-badge" />
+  <img alt="E2E Testing" src="https://img.shields.io/badge/E2E%20Testing-A92038?style=for-the-badge" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Programming Languages <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
@@ -54,9 +55,9 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
   <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-A92038?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=F4CA52" />
   <img alt="Java" src="https://img.shields.io/badge/Java-A92038?style=for-the-badge&amp;logo=openjdk&amp;logoColor=F4CA52" />
   <img alt="HTML5" src="https://img.shields.io/badge/HTML5-A92038?style=for-the-badge&amp;logo=html5&amp;logoColor=F4CA52" />
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-A92038?style=for-the-badge&amp;logo=css3&amp;logoColor=F4CA52" />
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-A92038?style=for-the-badge&amp;logo=kotlin&amp;logoColor=F4CA52" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-A92038?style=for-the-badge&amp;logo=typescript&amp;logoColor=F4CA52" />
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-A92038?style=for-the-badge" />
 </p>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Version Control &amp; Collaboration <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
