@@ -1,11 +1,12 @@
-"""Generate language and repository star charts for the GitHub profile."""
+"""Generate language and pull request charts for the GitHub profile."""
 
 from collections import Counter
 from html import escape
+from math import tau
 import json
 import os
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
@@ -106,51 +107,66 @@ def render_chart(shares: list[tuple[str, float]]) -> str:
 '''
 
 
-def render_repository_stars(repositories: list[dict]) -> str:
-    ranked = sorted(
-        (repo for repo in repositories if repo["stargazers_count"] > 0),
-        key=lambda repo: (-repo["stargazers_count"], repo["name"].casefold()),
-    )[:5]
-    # Keep the symbols readable at mobile widths, even if star counts grow.
-    peak = ranked[0]["stargazers_count"] if ranked else 0
-    unit = max(1, (peak + 7) // 8)
-    rows = []
-    for index, repo in enumerate(ranked):
-        name, count = repo["name"], repo["stargazers_count"]
-        label = name if len(name) <= 37 else name[:36] + "…"
-        url = f"https://github.com/{USERNAME}/{quote(name, safe='')}"
-        y = 63 + 31 * index
-        symbols = "".join(
-            f'<use href="#star" x="{20 * i}" />' for i in range((count + unit - 1) // unit)
-        )
-        rows.append(f'''  <a href="{url}" aria-label="{escape(name, quote=True)}, {count} stars">
-    <title>{escape(name)} · {count} stars</title>
-    <g transform="translate(0 {y})">
-      <rect x="14" y="-18" width="482" height="29" fill="transparent"/>
-      <path d="M18 11H492" stroke="#792939" stroke-width=".7"/>
-      <text x="18" class="name">{escape(label)}</text>
-      <svg x="305" y="-14" width="{20 * count / unit:.2f}" height="18" overflow="hidden" fill="{ACCENT}">{symbols}</svg>
-      <text x="492" text-anchor="end" class="count">{count}</text>
-    </g>
-  </a>''')
+# These public search qualifiers partition the author's pull requests by outcome.
+PR_OUTCOMES = (
+    ("Merged", "is:merged", ACCENT),
+    ("Open", "is:open", "#ffc1aa"),
+    ("Closed without merge", "is:closed is:unmerged", "#de4b69"),
+)
 
-    height = 54 + max(1, len(ranked)) * 31
-    legend = f"1 symbol = {unit} " + ("star" if unit == 1 else "stars")
-    if not ranked:
-        rows.append('<text x="18" y="64" class="name">No starred repositories yet</text>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="510" height="{height}" viewBox="0 0 510 {height}" role="img" aria-labelledby="title desc">
-  <title id="title">Most-starred repositories</title>
-  <desc id="desc">Public repositories owned by {USERNAME}, excluding forks, ranked by GitHub stars. {legend}.</desc>
+
+def collect_pull_requests() -> dict[str, int]:
+    counts = {}
+    for label, qualifier, _ in PR_OUTCOMES:
+        query = f"is:pr is:public author:{USERNAME} {qualifier}"
+        params = urlencode({"q": query, "per_page": 1})
+        result = get_json(f"https://api.github.com/search/issues?{params}")
+        if result["incomplete_results"]:
+            raise RuntimeError(f"GitHub returned a partial count for {label}")
+        counts[label] = result["total_count"]
+    return counts
+
+
+def render_pull_requests(counts: dict[str, int]) -> str:
+    total = sum(counts.values())
+    circumference = tau * 47
+    offset = 0
+    arcs, legend = [], []
+    for index, (label, _, color) in enumerate(PR_OUTCOMES):
+        count = counts[label]
+        if count:
+            length = circumference * count / total
+            arcs.append(f'<circle r="47" stroke="{color}" '
+                        f'stroke-dasharray="{length:.4f} {circumference:.4f}" '
+                        f'stroke-dashoffset="{-offset:.4f}"/>')
+            offset += length
+        y = 89 + 32 * index
+        legend.append(f'''  <g transform="translate(151 {y})">
+    <circle cx="4" cy="-4" r="3.5" fill="{color}"/>
+    <text x="15" class="label">{label}</text>
+    <text x="173" class="value">{count}</text>
+  </g>''')
+    description = ", ".join(f"{counts[label]} {label.lower()}" for label, _, _ in PR_OUTCOMES)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
+  <title id="title">Pull Requests</title>
+  <desc id="desc">Public pull requests authored by {USERNAME}. {description}.</desc>
   <style>
     text {{ font-family: Arial, Helvetica, sans-serif; }}
-    .name {{ fill: #fff0d4; font-size: 14px; }}
-    .count {{ fill: #ffe1d8; font: bold 14px monospace; }}
+    .label {{ fill: #fff0d4; font-size: 11px; font-weight: 600; }}
+    .value {{ fill: #ffe1d8; font: 10px monospace; text-anchor: end; }}
   </style>
-  <defs><path id="star" d="m10 1.5 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.6L5 17l1-5.6-4.1-4 5.6-.8Z"/></defs>
-  {card_frame(510, height)}
-  <text x="18" y="30" font-size="21" font-weight="700" fill="#fff0d4">Most-starred repositories</text>
-  <text x="492" y="28" text-anchor="end" font-size="11" fill="#ffe1d8">{legend}</text>
-{chr(10).join(rows)}
+  {card_frame(340, 200)}
+  <text x="15" y="28" fill="#fff0d4" font-size="21" font-weight="700">Pull Requests</text>
+  <text x="15" y="43" fill="#ffe1d8" font-size="10.5">Authored across public repositories</text>
+  <g transform="translate(77 119) rotate(-90)" fill="none" stroke-width="9">
+    <circle r="47" stroke="#792939"/>
+    {chr(10).join(arcs)}
+  </g>
+  <g text-anchor="middle">
+    <text x="77" y="121" fill="#fff0d4" font-size="21" font-weight="700">{total}</text>
+    <text x="77" y="137" fill="#ffe1d8" font-size="10.5">total PRs</text>
+  </g>
+{chr(10).join(legend)}
 </svg>
 '''
 
@@ -158,11 +174,11 @@ def render_repository_stars(repositories: list[dict]) -> str:
 def main() -> None:
     repositories = public_repositories()
     languages = render_card(collect_languages(repositories))
-    stars = render_repository_stars(repositories)
+    pull_requests = render_pull_requests(collect_pull_requests())
     assets = Path("assets")
     assets.mkdir(parents=True, exist_ok=True)
     (assets / "language-breakdown.svg").write_text(languages, encoding="utf-8")
-    (assets / "repository-stars.svg").write_text(stars, encoding="utf-8")
+    (assets / "pull-requests.svg").write_text(pull_requests, encoding="utf-8")
 
 
 if __name__ == "__main__":
