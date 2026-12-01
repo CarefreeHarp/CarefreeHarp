@@ -92,7 +92,7 @@ Our team developed Atlan Suites over 6 months and won for its functionality, UI/
 - Used **H2** for local development and testing and **PostgreSQL on Supabase** for the deployed application, with Spring Data JPA handling persistence.
 - Set up **GitHub Actions CI/CD workflows** to run backend unit and integration tests and deploy Angular to **Firebase Hosting**. Configured **Render** to deploy the Dockerized Spring Boot backend after its CI checks pass.
 - Integrated the **Wompi payment gateway** for reservation payments and recurring AtlanPlus+ subscriptions. The backend verifies payment webhooks and records the corresponding billing activity.
-- Built a **Gemini-powered booking assistant** that checks availability and quotes stays, plus an **Apache ECharts dashboard** for hotel revenue, refunds, and reservation trends. [Web repository](https://github.com/CarefreeHarp/Hotel-Management-System-Angular)
+- Built a **Gemini-powered booking assistant** that checks availability and quotes stays, plus a **financial dashboard** for hotel revenue, refunds, and reservation trends. [Web repository](https://github.com/CarefreeHarp/Hotel-Management-System-Angular)
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> GitHub Activity <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
