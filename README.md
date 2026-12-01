@@ -63,26 +63,30 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Experience <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
-<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Academic Teaching Assistant — Pontificia Universidad Javeriana <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Academic Teaching Assistant - Pontificia Universidad Javeriana <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
-**Introduction to Programming (C++) and Operating Systems · July 2024 — Present**
+**Introduction to Programming (C++) and Operating Systems - July 2024 - Present**
 
 - Guided laboratory sessions for more than 20 students, turning syntax questions into structured debugging and problem decomposition.
 - Led exam-preparation sessions covering programming logic, C++, processes, memory, and system behavior.
 - Explained complex technical concepts through clear examples, strengthening algorithmic reasoning, operating-systems knowledge, and performance analysis.
 
-<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Devicers — Android Tech Review App <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Devicers - Android Tech Review App <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
-🏆 **University competition winner · Pontificia Universidad Javeriana.** Our team developed Devicers over a full semester and won for its functionality, UI/UX, and features with business value.
+🏆 **University competition winner - Pontificia Universidad Javeriana**
 
-- Co-developed a native Android app for discovering tech products and sharing reviews. Built the UI with **Kotlin and Jetpack Compose**, using **MVVM**, repositories, and Hilt dependency injection.
+Our team developed Devicers over 6 months and won for its functionality, UI/UX, and features with business value.
+
+- Co-developed a native Android app for discovering tech products and sharing reviews. Built the UI with **Kotlin and Jetpack Compose**, using **MVVM** (Model-View-ViewModel), repositories, and Hilt dependency injection.
 - Used **Cloud Firestore** as a NoSQL document database for product, review, and community data. Integrated Firebase Authentication and Cloud Storage, and used **Firebase Hosting** for email verification and password reset pages.
-- Integrated the **Wompi payment gateway in sandbox mode** to let users purchase DiviciS and highlight reviews. Cloud Functions verify payment events and credit the balance once per approved purchase.
+- Integrated the **Wompi payment gateway** to let users purchase DiviciS and highlight reviews. Cloud Functions verify payment events and credit the balance once per approved purchase.
 - Added real-time private chat with review sharing and a Gemini-powered assistant that recommends catalog products from text or photos. [Android repository](https://github.com/CarefreeHarp/tech-review-app)
 
-<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Atlan Suites — Hotel Management Platform <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Atlan Suites - Hotel Management Platform <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
 
-🏆 **University competition winner · Pontificia Universidad Javeriana.** Our team developed Atlan Suites over a full semester and won for its functionality, UI/UX, and features with business value.
+🏆 **University competition winner - Pontificia Universidad Javeriana**
+
+Our team developed Atlan Suites over 6 months and won for its functionality, UI/UX, and features with business value.
 
 - Co-developed a platform for hotel reservations and staff operations. Built an **Angular frontend** backed by a **Spring Boot REST API** with controller, service, and repository layers, plus role-based access with Spring Security.
 - Used **H2** for local development and testing and **PostgreSQL on Supabase** for the deployed application, with Spring Data JPA handling persistence.
@@ -97,7 +101,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
   <img width="374" height="220" src="assets/language-breakdown.svg" alt="Top Languages" />
 </p>
 
-<h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Knowledge <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
+<h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Soft Skills <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
 <p align="center"><strong>Communication and leadership:</strong> technical instruction, feedback, and team coordination.</p>
 <p align="center"><strong>Languages:</strong> native Spanish and C1 English (IELTS, January 2026).</p>
