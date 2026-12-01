@@ -53,6 +53,19 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Debugging](https://img.shields.io/badge/Debugging-6E40C9?style=for-the-badge&logo=visualstudiocode&logoColor=white)
 
+- I coordinate project work on GitHub by linking task branches to issues, integrating features into `develop` and merging releases into `main` through pull requests. [Atlan Suites pull request #14](https://github.com/CarefreeHarp/Hotel-Management-System-Angular/pull/14)
+- I work with branch rules that require pull requests and restrict force pushes on `develop` and `main`. I use semantic commit prefixes such as `[Feat]`, `[Fix]` and `[CI]` to make the history easier to scan.
+- I use SSH to authenticate to GitHub and sign my commits. GitHub verified my signature on the commit that added Wompi payments. [Verified commit](https://github.com/CarefreeHarp/Hotel-Management-System-Angular/commit/970a3e18fd84e5f0c7767efb475a5f9daaf58854)
+
+### Atlan Suites · Hotel Management System
+
+Guests can check room availability, get a quote and pay for a reservation. Hotel staff can manage bookings and review financial reports. [Project repository](https://github.com/CarefreeHarp/Hotel-Management-System-Angular)
+
+- **Frontend.** The Angular booking flow uses RxJS for asynchronous requests, Transloco for translations and Sass (SCSS) for styling. Apache ECharts displays accounting data, and MapLibre GL JS powers the hotel location map.
+- **Backend.** Spring Security validates JSON Web Tokens (JWT) and enforces access by role. Spring Data JPA handles persistence with H2 for local development and PostgreSQL for deployment.
+- **Integrations.** The booking assistant uses Gemini API function calling to check availability and quote a stay. Wompi handles payments and sends signed webhook events to the backend.
+- **Testing and deployment.** GitHub Actions runs the Java tests built with JUnit and Mockito and deploys the frontend to Firebase Hosting. A multi-stage Docker build uses Maven to package the backend for Render.
+
 ## GitHub Activity
 
 <p align="center">
