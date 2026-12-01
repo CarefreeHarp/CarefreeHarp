@@ -82,7 +82,7 @@
     <text class="label" y="0">Python</text>
     <text class="value" x="147" y="0">1.9%</text>
     <rect y="5" width="147" height="4" rx="2" fill="#792939"/>
-    <rect class="bar" y="5" width="13.00" height="4" rx="2" fill="#ff846f"/>
+    <rect class="bar" y="5" width="13.23" height="4" rx="2" fill="#ff846f"/>
   </g>
   <g transform="translate(177 156)">
     <title>C++ · 1.4%</title>
