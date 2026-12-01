@@ -541,7 +541,7 @@
       <path class="edge" d="M-108 0H108"/>
     </g>
   </g>
-  <g aria-label="CarefreeHarp" transform="translate(272.7 45.3) scale(.945 1.053) skewX(-3)" fill="#fff2d3" fill-rule="evenodd">
+  <g aria-label="CarefreeHarp" transform="translate(272.7 57.3) scale(.945 1.053) skewX(-3)" fill="#fff2d3" fill-rule="evenodd">
     <use xlink:href="#name-C"/>
     <use xlink:href="#name-a" x="65"/>
     <use xlink:href="#name-r" x="116"/>
@@ -556,8 +556,8 @@
     <use xlink:href="#name-p" x="523"/>
   </g>
   <g fill="#d98d74" aria-hidden="true">
-    <path d="M184 86.5h52v1h-52z M844 86.5h52v1h-52z"/>
-    <path d="m241 87 4-3 4 3-4 3z M831 87l4-3 4 3-4 3z"/>
+    <path d="M184 98.5h52v1h-52z M844 98.5h52v1h-52z"/>
+    <path d="m241 99 4-3 4 3-4 3z M831 99l4-3 4 3-4 3z"/>
   </g>
 </g>
 <rect class="scan" width="1080" height="448" fill="url(#scan-lines)"/>
