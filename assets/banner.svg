@@ -28,6 +28,16 @@
   <path id="lozenge" d="M-4.8-1.7.4-6.3 4.7-2.5 3.7 2.6-.9 6.5-4.8 2.9Zm1.9.5L-2.6 2.4.1 4.8 2 2.6 2.6-2.1-.2-4.3Z" fill-rule="evenodd"/>
   <path id="branch" d="M-4.8-5-2.7-6.6-.5-1.3 2.8-5.3 5-5.8 4.1-3.6.5.5-.6 5.9-2.6 7.1-2.9 5.1-1.6 1.6Z"/>
   <path id="fork" d="M-4-6.8-1.5-5.1-1.8-1 2.7-4.7 4.7-4.3.3-.6 3.9 3.8 5.3 3.7 4.8 5.7 3 6.3-1.5.9-2.1 6-4.1 7.2-4 3.6-3.2-4.7Z"/>
+  <!-- Letterforms for CarefreeHarp, cut with the same broad nib as the ring inscriptions. -->
+  <g fill-rule="evenodd">
+    <path id="name-C" d="M59 8 54 25 47 13 33 9 18 22 16 48 27 62 42 64 58 51 53 65 36 73 17 69 3 53 4 23 29 3 45 2 53 7 61 2Z"/>
+    <path id="name-a" d="M36 25 44 21 42 60 48 66 40 72 32 66 31 61 21 71 11 72 2 64 3 39 21 24 31 22ZM14 41 13 60 19 64 30 54 32 34 24 30Z"/>
+    <path id="name-r" d="M1 29 10 22 18 30 18 35 28 23 34 22 39 27 33 38 26 32 18 42 17 62 22 66 11 73 5 68 7 35Z"/>
+    <path id="name-e" d="M40 33 39 39 14 52 15 60 24 65 39 55 35 66 22 73 10 69 3 61 4 38 21 23 30 22ZM14 39 13 46 29 37 23 29Z"/>
+    <path id="name-f" d="M36 2 41 7 34 18 26 10 20 15 19 32 34 29 31 36 18 40 17 61 23 66 12 73 5 68 8 42 1 43 2 36 9 35 10 15 27 2Z"/>
+    <path id="name-H" d="M2 7 13 1 24 6 19 11 18 36 45 29 47 10 42 6 54 0 63 6 59 12 55 61 61 66 49 73 40 68 44 62 45 38 18 45 17 61 23 66 11 73 2 68 6 62 10 14Z"/>
+    <path id="name-p" d="M0 30 9 22 17 29 26 23 35 22 44 31 42 55 26 70 18 72 13 68 12 82 17 85 5 92 0 87 3 81 7 36ZM16 38 14 58 21 64 31 54 33 35 27 30Z"/>
+  </g>
   <g id="waymark" fill="none" stroke="currentColor">
     <circle r="5.4" stroke-width=".85"/><circle r="3.6" stroke-width=".45"/>
     <path d="m0-4 3.2 5.6h-6.4Z M0-6.8v2M0 4.8v2" stroke-width=".65"/>
@@ -712,7 +722,20 @@
     </g>
   </g>
 <g text-anchor="middle">
-  <text x="540" y="115" font-family="Georgia, 'Times New Roman', serif" font-size="101" font-weight="bold" letter-spacing="-4.5" stroke="#251016" stroke-width="3" paint-order="stroke" fill="#fff2d3">CarefreeHarp</text>
+  <g aria-label="CarefreeHarp" transform="translate(243 24) scale(1.05 1.17) skewX(-3)" fill="#fff2d3" fill-rule="evenodd">
+    <use xlink:href="#name-C"/>
+    <use xlink:href="#name-a" x="65"/>
+    <use xlink:href="#name-r" x="116"/>
+    <use xlink:href="#name-e" x="155"/>
+    <use xlink:href="#name-f" x="199"/>
+    <use xlink:href="#name-r" x="237"/>
+    <use xlink:href="#name-e" x="276"/>
+    <use xlink:href="#name-e" x="320"/>
+    <use xlink:href="#name-H" x="366"/>
+    <use xlink:href="#name-a" x="432"/>
+    <use xlink:href="#name-r" x="483"/>
+    <use xlink:href="#name-p" x="523"/>
+  </g>
   <text x="540" y="165" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#ffdbac">Daniel Ramírez</text>
 </g>
 <g fill="#d98d74"><path d="M325 152h52v1h-52z M703 152h52v1h-52z"/><path d="m382 152 4-3 4 3-4 3z M690 152l4-3 4 3-4 3z"/></g>
