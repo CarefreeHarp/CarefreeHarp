@@ -79,7 +79,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 </p>
 
 <p align="center">
-  <img width="752" src="assets/contribution-calendar.svg" alt="Daily GitHub contributions over the last 26 weeks" />
+  <a href="https://github.com/CarefreeHarp?tab=repositories&amp;type=source&amp;sort=stargazers"><img width="752" src="assets/repository-stars.svg" alt="Most-starred public repositories, ranked by GitHub stars" /></a>
 </p>
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Knowledge <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>

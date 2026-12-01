@@ -1,24 +1,20 @@
-"""Generate language and contribution charts for the GitHub profile."""
+"""Generate language and repository star charts for the GitHub profile."""
 
 from collections import Counter
-from datetime import date, datetime, timedelta
 from html import escape
-from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 
 USERNAME = "CarefreeHarp"
 MAX_LANGUAGES = 12
-WEEKS = 26
 # Match the Stats provider's bg_color, border_color and icon_color in the README.
 BACKGROUND = "#490e24"
 BORDER = "#bb4055"
 ACCENT = "#ff846f"
-HEAT = ("#642137", "#923149", "#ba435a", "#e15d6d", ACCENT)
 
 
 def card_frame(width: int, height: int) -> str:
@@ -110,80 +106,51 @@ def render_chart(shares: list[tuple[str, float]]) -> str:
 '''
 
 
-class ContributionDays(HTMLParser):
-    """Read the same daily intensity levels shown on GitHub's public profile."""
-
-    def __init__(self):
-        super().__init__()
-        self.levels: dict[date, int] = {}
-
-    def handle_starttag(self, tag, attrs):
-        if tag != "td":
-            return
-        cell = dict(attrs)
-        if "data-date" in cell and "data-level" in cell:
-            level = int(cell["data-level"])
-            if not 0 <= level < len(HEAT):
-                raise ValueError(f"Unknown GitHub contribution level {level}")
-            self.levels[date.fromisoformat(cell["data-date"])] = level
-
-
-def first_sunday(end: date) -> date:
-    return end - timedelta(days=(end.weekday() + 1) % 7, weeks=WEEKS - 1)
-
-
-def collect_contributions(end: date) -> dict[date, int]:
-    start = first_sunday(end)
-    parser = ContributionDays()
-    for year in range(start.year, end.year + 1):
-        url = (f"https://github.com/users/{USERNAME}/contributions"
-               f"?from={max(start, date(year, 1, 1))}&to={min(end, date(year, 12, 31))}")
-        request = Request(url, headers={"User-Agent": API_HEADERS["User-Agent"]})
-        with urlopen(request, timeout=30) as response:
-            parser.feed(response.read().decode("utf-8"))
-    parser.close()
-    return parser.levels
-
-
-def render_calendar(levels: dict[date, int], end: date) -> str:
-    start = first_sunday(end)
-    days = []
-    months = []
-    last_label = -3
-    for week in range(WEEKS):
-        sunday = start + timedelta(weeks=week)
-        x = 52 + 19 * week
-        if week == 0 or sunday.day <= 7 and week - last_label >= 3:
-            months.append(f'<text x="{x}" y="57">{sunday:%b}</text>')
-            last_label = week
-        for weekday in range(7):
-            day = sunday + timedelta(days=weekday)
-            if day > end:
-                break
-            # Reject incomplete source data instead of drawing missing days as inactive.
-            level = levels[day]
-            days.append(f'<rect x="{x}" y="{64 + 15 * weekday}" width="15" height="12" '
-                        f'rx="2" fill="{HEAT[level]}"><title>{day} · contribution level '
-                        f'{level} of 4</title></rect>')
-
-    legend = [f'<rect x="{398 + 15 * i}" y="176" width="12" height="10" rx="2" fill="{color}"/>'
-              for i, color in enumerate(HEAT)]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="199" viewBox="0 0 560 199" role="img" aria-labelledby="title desc">
-  <title id="title">Contribution calendar</title>
-  <desc id="desc">Daily GitHub contribution intensity from {start} through {end}. Brighter cells indicate more activity.</desc>
-  {card_frame(560, 199)}
-  <g font-family="Arial, Helvetica, sans-serif" fill="#ffe1d8">
-    <text x="18" y="29" font-size="21" font-weight="700" fill="#fff0d4">Contribution calendar</text>
-    <g font-size="11">
-      {chr(10).join(months)}
-      <text x="18" y="89">Mon</text><text x="18" y="119">Wed</text><text x="18" y="149">Fri</text>
+def render_repository_stars(repositories: list[dict]) -> str:
+    ranked = sorted(
+        (repo for repo in repositories if repo["stargazers_count"] > 0),
+        key=lambda repo: (-repo["stargazers_count"], repo["name"].casefold()),
+    )[:5]
+    # Keep the symbols readable at mobile widths, even if star counts grow.
+    peak = ranked[0]["stargazers_count"] if ranked else 0
+    unit = max(1, (peak + 7) // 8)
+    rows = []
+    for index, repo in enumerate(ranked):
+        name, count = repo["name"], repo["stargazers_count"]
+        label = name if len(name) <= 37 else name[:36] + "…"
+        url = f"https://github.com/{USERNAME}/{quote(name, safe='')}"
+        y = 63 + 31 * index
+        symbols = "".join(
+            f'<use href="#star" x="{20 * i}" />' for i in range((count + unit - 1) // unit)
+        )
+        rows.append(f'''  <a href="{url}" aria-label="{escape(name, quote=True)}, {count} stars">
+    <title>{escape(name)} · {count} stars</title>
+    <g transform="translate(0 {y})">
+      <rect x="14" y="-18" width="482" height="29" fill="transparent"/>
+      <path d="M18 11H492" stroke="#792939" stroke-width=".7"/>
+      <text x="18" class="name">{escape(label)}</text>
+      <svg x="305" y="-14" width="{20 * count / unit:.2f}" height="18" overflow="hidden" fill="{ACCENT}">{symbols}</svg>
+      <text x="492" text-anchor="end" class="count">{count}</text>
     </g>
-    {chr(10).join(days)}
-    <text x="18" y="185" font-size="11">{start:%b %Y} – {end:%b %Y}</text>
-    <text x="362" y="185" font-size="11">Less</text>
-    {chr(10).join(legend)}
-    <text x="478" y="185" font-size="11">More</text>
-  </g>
+  </a>''')
+
+    height = 54 + max(1, len(ranked)) * 31
+    legend = f"1 symbol = {unit} " + ("star" if unit == 1 else "stars")
+    if not ranked:
+        rows.append('<text x="18" y="64" class="name">No starred repositories yet</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="510" height="{height}" viewBox="0 0 510 {height}" role="img" aria-labelledby="title desc">
+  <title id="title">Most-starred repositories</title>
+  <desc id="desc">Public repositories owned by {USERNAME}, excluding forks, ranked by GitHub stars. {legend}.</desc>
+  <style>
+    text {{ font-family: Arial, Helvetica, sans-serif; }}
+    .name {{ fill: #fff0d4; font-size: 14px; }}
+    .count {{ fill: #ffe1d8; font: bold 14px monospace; }}
+  </style>
+  <defs><path id="star" d="m10 1.5 2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.6L5 17l1-5.6-4.1-4 5.6-.8Z"/></defs>
+  {card_frame(510, height)}
+  <text x="18" y="30" font-size="21" font-weight="700" fill="#fff0d4">Most-starred repositories</text>
+  <text x="492" y="28" text-anchor="end" font-size="11" fill="#ffe1d8">{legend}</text>
+{chr(10).join(rows)}
 </svg>
 '''
 
@@ -191,12 +158,11 @@ def render_calendar(levels: dict[date, int], end: date) -> str:
 def main() -> None:
     repositories = public_repositories()
     languages = render_card(collect_languages(repositories))
-    today = datetime.now(ZoneInfo("America/Bogota")).date()
-    calendar = render_calendar(collect_contributions(today), today)
+    stars = render_repository_stars(repositories)
     assets = Path("assets")
     assets.mkdir(parents=True, exist_ok=True)
     (assets / "language-breakdown.svg").write_text(languages, encoding="utf-8")
-    (assets / "contribution-calendar.svg").write_text(calendar, encoding="utf-8")
+    (assets / "repository-stars.svg").write_text(stars, encoding="utf-8")
 
 
 if __name__ == "__main__":
