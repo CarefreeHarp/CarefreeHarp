@@ -28,7 +28,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 <p align="center">
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-A92038?style=for-the-badge&amp;logo=githubactions&amp;logoColor=F4CA52" />
-  <img alt="Firebase Hosting" src="https://img.shields.io/badge/Firebase%20Hosting-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F4CA52" />
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-A92038?style=for-the-badge&amp;logo=firebase&amp;logoColor=F4CA52" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-A92038?style=for-the-badge&amp;logo=docker&amp;logoColor=F4CA52" />
   <img alt="Render" src="https://img.shields.io/badge/Render-A92038?style=for-the-badge&amp;logo=render&amp;logoColor=F4CA52" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-A92038?style=for-the-badge&amp;logo=supabase&amp;logoColor=F4CA52" />
