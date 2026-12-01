@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
 <title id="title">CarefreeHarp — Daniel Ramírez</title>
-<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. Embers rise and fall against a garnet starfield. Horizontal interference crosses the banner every four seconds.</desc>
+<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. Embers rise and fall against a garnet starfield. Horizontal interference crosses the banner every three seconds.</desc>
 <defs>
   <linearGradient id="sky" x2=".88" y2="1"><stop stop-color="#120a1a"/><stop offset=".32" stop-color="#360c24"/><stop offset=".58" stop-color="#661025"/><stop offset="1" stop-color="#170b1c"/></linearGradient>
   <radialGradient id="fire"><stop stop-color="#ff7544" stop-opacity=".93"/><stop offset=".24" stop-color="#ff3b35" stop-opacity=".63"/><stop offset=".65" stop-color="#d81238" stop-opacity=".26"/><stop offset="1" stop-color="#a20033" stop-opacity="0"/></radialGradient>
@@ -225,11 +225,11 @@
   @keyframes edge-light { 0%,24%,26%,74%,76%,100% { opacity:0 } 25%,75% { opacity:1 } }
   .ink-crossing { fill:none; stroke:#27091b; stroke-width:16; opacity:.93 }
   .ink-crossing .edge { stroke:#27091b; stroke-width:5 }
-  :root { --signal-cycle:4s }
+  :root { --signal-cycle:3s }
   .broadcast { animation:signal var(--signal-cycle) step-end var(--signal-cycle) infinite }
   .scan { opacity:0; animation:tracking var(--signal-cycle) linear var(--signal-cycle) infinite }
-  @keyframes signal { 0% { filter:url(#signal-tear) } 7.25%,100% { filter:none } }
-  @keyframes tracking { 0%,8.5%,100% { opacity:0 } 1.5% { opacity:.42 } 6.8% { opacity:.2 } }
+  @keyframes signal { 0% { filter:url(#signal-tear) } 9.67%,100% { filter:none } }
+  @keyframes tracking { 0%,11.33%,100% { opacity:0 } 2% { opacity:.42 } 9.07% { opacity:.2 } }
   .star { animation:shine 3.7s ease-in-out infinite alternate }
   @keyframes shine { from { opacity:.38 } to { opacity:1 } }
   .halo { animation: breathe 4s ease-in-out infinite alternate }

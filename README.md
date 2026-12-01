@@ -80,12 +80,5 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Knowledge <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
-<p align="center"><strong>Information systems and distributed-systems architectures.</strong></p>
-<p align="center"><strong>Simulation, optimization, prototyping, and usage-pattern analysis.</strong></p>
-<p align="center"><strong>Data visualization and communication of findings</strong> with Python, Excel, and MATLAB.</p>
-<p align="center"><strong>Web and mobile development:</strong> experience building applications with Angular, TypeScript, Android, Jetpack Compose, Kotlin, and Firebase; familiarity with MVVM architecture.</p>
-<p align="center"><strong>Backend and API development:</strong> experience with Spring Boot, Node.js, PostgreSQL, REST APIs, JSON, endpoint security, Swagger, and Postman.</p>
-<p align="center"><strong>Software testing:</strong> unit, integration, and end-to-end testing, including browser automation with Selenium.</p>
-<p align="center"><strong>Generative AI and prompt engineering</strong> for synthesizing, analyzing, designing, and presenting structured information.</p>
 <p align="center"><strong>Communication and leadership:</strong> technical instruction, feedback, and team coordination.</p>
 <p align="center"><strong>Languages:</strong> native Spanish and C1 English (IELTS, January 2026).</p>
