@@ -1,63 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title description">
   <title id="title">Top Languages</title>
-  <desc id="description">Languages used across CarefreeHarp's public, non-forked repositories.</desc>
+  <desc id="description">Languages used across CarefreeHarp's public, non-forked repositories, ranked by bytes.</desc>
   <style>
-    .title { fill: #e6edf3; font: 700 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; }
-    .subtitle { fill: #8b949e; font: 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; }
-    .language { fill: #e6edf3; font: 600 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; }
-    .percentage { fill: #8b949e; font: 600 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; text-anchor: end; }
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .label { fill: #fff1df; font-size: 11px; font-weight: 600; }
+    .value { fill: #ecd9d6; font: 10px monospace; text-anchor: end; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar { animation: reveal .8s ease-out both; }
+      @keyframes reveal { from { transform: scaleX(.85); } to { transform: scaleX(1); } }
+    }
   </style>
-  <rect width="100%" height="100%" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
-  <text x="54" y="54" class="title">Top Languages</text>
-  <text x="54" y="79" class="subtitle">Across public repositories</text>
-  <path d="M 225 254 L 225.00 132.00 A 122 122 0 0 1 343.49 224.95 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 343.49 224.95 A 122 122 0 0 1 289.13 357.79 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 289.13 357.79 A 122 122 0 0 1 184.36 369.03 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 184.36 369.03 A 122 122 0 0 1 112.50 301.19 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 112.50 301.19 A 122 122 0 0 1 105.07 231.62 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 105.07 231.62 A 122 122 0 0 1 127.82 180.24 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 127.82 180.24 A 122 122 0 0 1 150.97 157.03 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 150.97 157.03 A 122 122 0 0 1 169.82 145.19 Z" fill="#c792ea" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 169.82 145.19 A 122 122 0 0 1 190.49 136.98 Z" fill="#60a5fa" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 190.49 136.98 A 122 122 0 0 1 204.49 133.74 Z" fill="#34d399" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 204.49 133.74 A 122 122 0 0 1 214.76 132.43 Z" fill="#fbbf24" stroke="#0d1117" stroke-width="3"/>
-<path d="M 225 254 L 214.76 132.43 A 122 122 0 0 1 218.37 132.18 Z" fill="#fb7185" stroke="#0d1117" stroke-width="3"/>
-  <circle cx="225" cy="254" r="77" fill="#0d1117"/>
-  <text x="225" y="259" class="language" text-anchor="middle">12 languages</text>
-  <circle cx="425" cy="140" r="7" fill="#22d3ee"/>
-  <text x="441" y="146" class="language">Kotlin</text>
-  <text x="627" y="146" class="percentage">21.2%</text>
-<circle cx="425" cy="183" r="7" fill="#c792ea"/>
-  <text x="441" y="189" class="language">Java</text>
-  <text x="627" y="189" class="percentage">20.0%</text>
-<circle cx="425" cy="226" r="7" fill="#60a5fa"/>
-  <text x="441" y="232" class="language">HTML</text>
-  <text x="627" y="232" class="percentage">14.2%</text>
-<circle cx="425" cy="269" r="7" fill="#34d399"/>
-  <text x="441" y="275" class="language">TypeScript</text>
-  <text x="627" y="275" class="percentage">13.3%</text>
-<circle cx="425" cy="312" r="7" fill="#fbbf24"/>
-  <text x="441" y="318" class="language">TeX</text>
-  <text x="627" y="318" class="percentage">9.3%</text>
-<circle cx="425" cy="355" r="7" fill="#fb7185"/>
-  <text x="441" y="361" class="language">JavaScript</text>
-  <text x="627" y="361" class="percentage">7.4%</text>
-<circle cx="655" cy="140" r="7" fill="#22d3ee"/>
-  <text x="671" y="146" class="language">C</text>
-  <text x="857" y="146" class="percentage">4.3%</text>
-<circle cx="655" cy="183" r="7" fill="#c792ea"/>
-  <text x="671" y="189" class="language">CSS</text>
-  <text x="857" y="189" class="percentage">2.9%</text>
-<circle cx="655" cy="226" r="7" fill="#60a5fa"/>
-  <text x="671" y="232" class="language">SCSS</text>
-  <text x="857" y="232" class="percentage">2.9%</text>
-<circle cx="655" cy="269" r="7" fill="#34d399"/>
-  <text x="671" y="275" class="language">Python</text>
-  <text x="857" y="275" class="percentage">1.9%</text>
-<circle cx="655" cy="312" r="7" fill="#fbbf24"/>
-  <text x="671" y="318" class="language">C++</text>
-  <text x="857" y="318" class="percentage">1.4%</text>
-<circle cx="655" cy="355" r="7" fill="#fb7185"/>
-  <text x="671" y="361" class="language">SQL</text>
-  <text x="857" y="361" class="percentage">0.5%</text>
+  <rect x="1" y="1" width="338" height="198" rx="5" fill="#27141d" stroke="#733045"/>
+  <text x="15" y="28" fill="#fff1df" font-size="21" font-weight="700">Top Languages</text>
+  <text x="15" y="43" fill="#ecd9d6" font-size="10.5">Across public repositories</text>
+  <text x="324" y="26" text-anchor="end" fill="#f4d486" font-size="10.5">12 languages</text>
+  <g transform="translate(15 64)">
+    <title>Kotlin · 21.2%</title>
+    <text class="label" y="0">Kotlin</text>
+    <text class="value" x="147" y="0">21.2%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="147.00" height="3" rx="1.5" fill="#ff686d"/>
+  </g>
+  <g transform="translate(15 87)">
+    <title>Java · 20.0%</title>
+    <text class="label" y="0">Java</text>
+    <text class="value" x="147" y="0">20.0%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="138.68" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(15 110)">
+    <title>HTML · 14.2%</title>
+    <text class="label" y="0">HTML</text>
+    <text class="value" x="147" y="0">14.2%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="98.46" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(15 133)">
+    <title>TypeScript · 13.3%</title>
+    <text class="label" y="0">TypeScript</text>
+    <text class="value" x="147" y="0">13.3%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="92.22" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(15 156)">
+    <title>TeX · 9.3%</title>
+    <text class="label" y="0">TeX</text>
+    <text class="value" x="147" y="0">9.3%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="64.49" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(15 179)">
+    <title>JavaScript · 7.4%</title>
+    <text class="label" y="0">JavaScript</text>
+    <text class="value" x="147" y="0">7.4%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="51.31" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 64)">
+    <title>C · 4.3%</title>
+    <text class="label" y="0">C</text>
+    <text class="value" x="147" y="0">4.3%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="29.82" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 87)">
+    <title>CSS · 2.9%</title>
+    <text class="label" y="0">CSS</text>
+    <text class="value" x="147" y="0">2.9%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="20.11" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 110)">
+    <title>SCSS · 2.9%</title>
+    <text class="label" y="0">SCSS</text>
+    <text class="value" x="147" y="0">2.9%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="20.11" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 133)">
+    <title>Python · 1.9%</title>
+    <text class="label" y="0">Python</text>
+    <text class="value" x="147" y="0">1.9%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="13.17" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 156)">
+    <title>C++ · 1.4%</title>
+    <text class="label" y="0">C++</text>
+    <text class="value" x="147" y="0">1.4%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="9.71" height="3" rx="1.5" fill="#df4659"/>
+  </g>
+  <g transform="translate(177 179)">
+    <title>SQL · 0.5%</title>
+    <text class="label" y="0">SQL</text>
+    <text class="value" x="147" y="0">0.5%</text>
+    <rect y="5" width="147" height="3" rx="1.5" fill="#52313b"/>
+    <rect class="bar" y="5" width="3.47" height="3" rx="1.5" fill="#df4659"/>
+  </g>
 </svg>
