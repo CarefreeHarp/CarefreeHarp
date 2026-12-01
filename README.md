@@ -75,7 +75,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 
 🏆 **1st Place - Mobile Development - Best Project - Pontificia Universidad Javeriana**
 
-Our team developed Devicers over 6 months and won for its functionality, UI/UX, and features with business value.
+Our team developed Devicers over 6 months and won for delivering strong functionality and UI/UX, meeting client requirements, and building features with business value.
 
 - Co-developed a native Android app for discovering tech products and sharing reviews. Built the UI with **Kotlin and Jetpack Compose**, using **MVVM** (Model-View-ViewModel), repositories, and Hilt dependency injection.
 - Used **Cloud Firestore** as a NoSQL document database for product, review, and community data. Integrated Firebase Authentication and Cloud Storage, and used **Firebase Hosting** for email verification and password reset pages.
@@ -86,7 +86,7 @@ Our team developed Devicers over 6 months and won for its functionality, UI/UX, 
 
 🏆 **1st Place - Web Development - Best Project - Pontificia Universidad Javeriana**
 
-Our team developed Atlan Suites over 6 months and won for its functionality, UI/UX, and features with business value.
+Our team developed Atlan Suites over 6 months and won for delivering strong functionality and UI/UX, meeting client requirements, and building features with business value.
 
 - Co-developed a platform for hotel reservations and staff operations. Built an **Angular frontend** backed by a **Spring Boot REST API** with controller, service, and repository layers, plus role-based access with Spring Security.
 - Used **H2** for local development and testing and **PostgreSQL on Supabase** for the deployed application, with Spring Data JPA handling persistence.
