@@ -1,6 +1,6 @@
 # Daniel Felipe Ramírez Vargas
 
-Systems Engineering student at Pontificia Universidad Javeriana with experience using modern technologies to develop web and mobile applications. I am interested in data analysis, automation, DevOps, and using generative AI to turn technical information into clear decisions.
+Systems Engineering student at Pontificia Universidad Javeriana with experience using modern technologies to develop web and mobile applications. I am interested in DevOps, team management, distributed software architectures, data analysis, automation, and using generative AI to turn technical information into clear decisions.
 
 ## Experience
 
