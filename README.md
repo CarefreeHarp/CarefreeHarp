@@ -2,16 +2,6 @@
 
 Systems Engineering student at Pontificia Universidad Javeriana with experience using modern technologies to develop web and mobile applications. I am interested in DevOps, distributed software architectures, team management, data analysis, automation, and using generative AI to turn technical information into clear decisions.
 
-<h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Experience <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
-
-<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Academic Teaching Assistant — Pontificia Universidad Javeriana <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
-
-**Introduction to Programming (C++) and Operating Systems · July 2024 — Present**
-
-- Guided laboratory sessions for more than 20 students, turning syntax questions into structured debugging and problem decomposition.
-- Led exam-preparation sessions covering programming logic, C++, processes, memory, and system behavior.
-- Explained complex technical concepts through clear examples, strengthening algorithmic reasoning, operating-systems knowledge, and performance analysis.
-
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Tech Stack <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
 <h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Web &amp; Mobile Development <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
@@ -70,6 +60,35 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 - I have worked on and deployed several projects using a production branch, a development branch, and separate feature branches.
 - I use semantic commit messages with prefixes such as `[Feat]`, `[Fix]`, and `[CI]`.
 - I use SSH to authenticate to GitHub and sign my commits so GitHub can verify them.
+
+<h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Experience <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
+
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Academic Teaching Assistant — Pontificia Universidad Javeriana <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+
+**Introduction to Programming (C++) and Operating Systems · July 2024 — Present**
+
+- Guided laboratory sessions for more than 20 students, turning syntax questions into structured debugging and problem decomposition.
+- Led exam-preparation sessions covering programming logic, C++, processes, memory, and system behavior.
+- Explained complex technical concepts through clear examples, strengthening algorithmic reasoning, operating-systems knowledge, and performance analysis.
+
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Devicers — Android Tech Review App <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+
+🏆 **University competition winner · Pontificia Universidad Javeriana.** Our team developed Devicers over a full semester and won for its functionality, UI/UX, and features with business value.
+
+- Co-developed a native Android app for discovering tech products and sharing reviews. Built the UI with **Kotlin and Jetpack Compose**, using **MVVM**, repositories, and Hilt dependency injection.
+- Used **Cloud Firestore** as a NoSQL document database for product, review, and community data. Integrated Firebase Authentication and Cloud Storage, and used **Firebase Hosting** for email verification and password reset pages.
+- Integrated the **Wompi payment gateway in sandbox mode** to let users purchase DiviciS and highlight reviews. Cloud Functions verify payment events and credit the balance once per approved purchase.
+- Added real-time private chat with review sharing and a Gemini-powered assistant that recommends catalog products from text or photos. [Android repository](https://github.com/CarefreeHarp/tech-review-app)
+
+<h3 align="center"><img src="assets/section-mark.svg" width="17" height="17" alt="" /> Atlan Suites — Hotel Management Platform <img src="assets/section-mark.svg" width="17" height="17" alt="" /></h3>
+
+🏆 **University competition winner · Pontificia Universidad Javeriana.** Our team developed Atlan Suites over a full semester and won for its functionality, UI/UX, and features with business value.
+
+- Co-developed a platform for hotel reservations and staff operations. Built an **Angular frontend** backed by a **Spring Boot REST API** with controller, service, and repository layers, plus role-based access with Spring Security.
+- Used **H2** for local development and testing and **PostgreSQL on Supabase** for the deployed application, with Spring Data JPA handling persistence.
+- Set up **GitHub Actions CI/CD workflows** to run backend unit and integration tests and deploy Angular to **Firebase Hosting**. Configured **Render** to deploy the Dockerized Spring Boot backend after its CI checks pass.
+- Integrated the **Wompi payment gateway** for reservation payments and recurring AtlanPlus+ subscriptions. The backend verifies payment webhooks and records the corresponding billing activity.
+- Built a **Gemini-powered booking assistant** that checks availability and quotes stays, plus an **Apache ECharts dashboard** for hotel revenue, refunds, and reservation trends. [Web repository](https://github.com/CarefreeHarp/Hotel-Management-System-Angular)
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> GitHub Activity <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>
 
