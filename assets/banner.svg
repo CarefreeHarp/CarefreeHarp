@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
 <title id="title">CarefreeHarp — Daniel Ramírez</title>
-<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. A comet streaks behind the rings across a garnet starfield. Horizontal interference crosses the banner every three seconds.</desc>
+<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. A red comet streaks behind the lettering and rings. Comet passes and horizontal interference recur at varying intervals of four to seven seconds.</desc>
 <defs>
   <linearGradient id="sky" x2=".88" y2="1"><stop stop-color="#120a1a"/><stop offset=".32" stop-color="#360c24"/><stop offset=".58" stop-color="#661025"/><stop offset="1" stop-color="#170b1c"/></linearGradient>
   <radialGradient id="fire"><stop stop-color="#ff7544" stop-opacity=".93"/><stop offset=".24" stop-color="#ff3b35" stop-opacity=".63"/><stop offset=".65" stop-color="#d81238" stop-opacity=".26"/><stop offset="1" stop-color="#a20033" stop-opacity="0"/></radialGradient>
@@ -9,15 +9,15 @@
   <clipPath id="frame"><rect width="1080" height="448" rx="12"/></clipPath>
   <path id="spark" d="M0-6 1.2-1.4 5.4 0 1.2 1.4 0 6-1.2 1.4-5.4 0-1.2-1.4Z"/>
   <linearGradient id="comet-tail" x1="0" y1="0" x2="1" y2="0">
-    <stop stop-color="#fff7e8"/>
-    <stop offset=".23" stop-color="#e7d8ff" stop-opacity=".78"/>
-    <stop offset=".63" stop-color="#aeb9ff" stop-opacity=".32"/>
-    <stop offset="1" stop-color="#ae87de" stop-opacity="0"/>
+    <stop stop-color="#ff6658"/>
+    <stop offset=".23" stop-color="#f83847" stop-opacity=".78"/>
+    <stop offset=".63" stop-color="#dd1538" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#9d0730" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="comet-halo">
-    <stop stop-color="#fff5df" stop-opacity=".88"/>
-    <stop offset=".34" stop-color="#e9c9ff" stop-opacity=".45"/>
-    <stop offset="1" stop-color="#aab6ff" stop-opacity="0"/>
+    <stop stop-color="#ff6e58" stop-opacity=".88"/>
+    <stop offset=".34" stop-color="#ff263f" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#bc0c39" stop-opacity="0"/>
   </radialGradient>
   <clipPath id="upper"><rect x="-174" y="-174" width="348" height="174"/></clipPath>
   <clipPath id="lower"><rect x="-174" y="0" width="348" height="174"/></clipPath>
@@ -231,20 +231,60 @@
   @keyframes edge-light { 0%,24%,26%,74%,76%,100% { opacity:0 } 25%,75% { opacity:1 } }
   .ink-crossing { fill:none; stroke:#27091b; stroke-width:16; opacity:.93 }
   .ink-crossing .edge { stroke:#27091b; stroke-width:5 }
-  :root { --signal-cycle:3s }
-  .broadcast { animation:signal var(--signal-cycle) step-end var(--signal-cycle) infinite }
-  .scan { opacity:0; animation:tracking var(--signal-cycle) linear var(--signal-cycle) infinite }
-  @keyframes signal { 0% { filter:url(#signal-tear) } 9.67%,100% { filter:none } }
-  @keyframes tracking { 0%,11.33%,100% { opacity:0 } 2% { opacity:.42 } 9.07% { opacity:.2 } }
+  /* One 88-second loop with independently sampled gaps of 4–7 seconds. */
+  :root { --effects-loop:88s }
+  .broadcast,.scan { animation:interference var(--effects-loop) step-end infinite }
+  .broadcast { --signal-filter:url(#signal-tear); --signal-base:1; --signal-visible:1 }
+  .scan { --signal-base:0; --signal-visible:.4; opacity:0 }
+  @keyframes interference {
+    0%, 7.27025%, 14.81918%, 21.73482%, 28.51819%, 34.10744%,
+    40.05828%, 44.90886%, 49.73576%, 55.9952%, 63.64795%, 68.42098%,
+    74.5776%, 82.09082%, 87.30817%, 94.99659%, 99.95092%, 100% { filter:none; opacity:var(--signal-base) }
+    6.94071%, 14.48964%, 21.40527%, 28.18864%, 33.77789%, 39.72873%,
+    44.57931%, 49.40622%, 55.66566%, 63.31841%, 68.09144%, 74.24805%,
+    81.76127%, 86.97862%, 94.66705%, 99.62138% { filter:var(--signal-filter,none); opacity:var(--signal-visible) }
+  }
   .star { animation:shine 3.7s ease-in-out infinite alternate }
   @keyframes shine { from { opacity:.38 } to { opacity:1 } }
   .halo { animation: breathe 4s ease-in-out infinite alternate }
   @keyframes breathe { from { opacity:.48 } to { opacity:1 } }
-  .comet { opacity:0; animation:comet-pass 12s linear infinite }
+  .comet { transform-origin:0 0; transform:translateX(820px);
+           animation:comet-pass var(--effects-loop) linear infinite }
+  /* Each flight holds its heading. Steps change the heading while the comet is offscreen. */
   @keyframes comet-pass {
-    0%,9% { transform:translate(1115px,114px); opacity:0 }
-    9.25%,17.25% { opacity:1 }
-    17.5%,100% { transform:translate(-220px,461px); opacity:0 }
+    0%,100% { transform:translateX(820px); animation-timing-function:step-end }
+    5.37354% { transform:rotate(241.1deg) translate(820px,56.5px) }
+    6.68036% { transform:rotate(241.1deg) translate(-820px,56.5px); animation-timing-function:step-end }
+    12.59399% { transform:rotate(92.9deg) translate(820px,9.8px) }
+    13.90081% { transform:rotate(92.9deg) translate(-820px,9.8px); animation-timing-function:step-end }
+    19.01277% { transform:rotate(30.2deg) translate(820px,62.5px) }
+    20.31959% { transform:rotate(30.2deg) translate(-820px,62.5px); animation-timing-function:step-end }
+    24.18683% { transform:rotate(210.3deg) translate(820px,-130.9px) }
+    25.49365% { transform:rotate(210.3deg) translate(-820px,-130.9px); animation-timing-function:step-end }
+    30.04801% { transform:rotate(185.7deg) translate(820px,110.3px) }
+    31.35483% { transform:rotate(185.7deg) translate(-820px,110.3px); animation-timing-function:step-end }
+    35.44609% { transform:rotate(317.4deg) translate(820px,-13.6px) }
+    36.75291% { transform:rotate(317.4deg) translate(-820px,-13.6px); animation-timing-function:step-end }
+    40.14508% { transform:rotate(125.5deg) translate(820px,-48.0px) }
+    41.4519% { transform:rotate(125.5deg) translate(-820px,-48.0px); animation-timing-function:step-end }
+    46.48829% { transform:rotate(303.7deg) translate(820px,-176.7px) }
+    47.7951% { transform:rotate(303.7deg) translate(-820px,-176.7px); animation-timing-function:step-end }
+    53.63504% { transform:rotate(162.4deg) translate(820px,-83.4px) }
+    54.94186% { transform:rotate(162.4deg) translate(-820px,-83.4px); animation-timing-function:step-end }
+    58.37447% { transform:rotate(146.1deg) translate(820px,134.8px) }
+    59.68129% { transform:rotate(146.1deg) translate(-820px,134.8px); animation-timing-function:step-end }
+    63.97075% { transform:rotate(73.2deg) translate(820px,-42.9px) }
+    65.27757% { transform:rotate(73.2deg) translate(-820px,-42.9px); animation-timing-function:step-end }
+    71.7328% { transform:rotate(7.9deg) translate(820px,137.4px) }
+    73.03962% { transform:rotate(7.9deg) translate(-820px,137.4px); animation-timing-function:step-end }
+    79.17056% { transform:rotate(57.5deg) translate(820px,-40.0px) }
+    80.47738% { transform:rotate(57.5deg) translate(-820px,-40.0px); animation-timing-function:step-end }
+    85.32736% { transform:rotate(261.9deg) translate(820px,-18.8px) }
+    86.63418% { transform:rotate(261.9deg) translate(-820px,-18.8px); animation-timing-function:step-end }
+    92.77427% { transform:rotate(279.8deg) translate(820px,-129.3px) }
+    94.08109% { transform:rotate(279.8deg) translate(-820px,-129.3px); animation-timing-function:step-end }
+    97.66484% { transform:rotate(340.8deg) translate(820px,-22.6px) }
+    98.97166% { transform:rotate(340.8deg) translate(-820px,-22.6px); animation-timing-function:step-end }
   }
   @media (prefers-reduced-motion:reduce) {
     .tilt,.front,.rear,.edge { animation-play-state:paused }
@@ -376,12 +416,12 @@
   </g>
 
   <ellipse cx="540" cy="304" rx="170" ry="134" fill="url(#penumbra)"/>
-  <g class="comet">
-    <g transform="rotate(-14.57)">
+  <g transform="translate(540 224)">
+    <g class="comet">
       <path d="M0-7C39-8 108-4 174 0C104 5 37 10 0 7Z" fill="url(#comet-tail)" opacity=".36"/>
       <path d="M0-2.8C38-3.8 116-1.9 168 0C115 1.4 38 3.6 0 2.8Z" fill="url(#comet-tail)"/>
       <ellipse rx="17" ry="11" fill="url(#comet-halo)"/>
-      <ellipse rx="5.4" ry="2.8" fill="#fff6eb"/>
+      <ellipse rx="5.4" ry="2.8" fill="#ff927e"/>
     </g>
   </g>
   <g transform="translate(540 304)" style="--turn:calc(18s / 1.15)">
