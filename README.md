@@ -1,4 +1,4 @@
-<h1 align="center"><img src="assets/banner.svg" width="100%" alt="CarefreeHarp — Daniel Ramírez" /></h1>
+<h1 align="center"><img src="assets/banner.svg" width="100%" alt="CarefreeHarp" /></h1>
 
 Systems Engineering student at Pontificia Universidad Javeriana with experience using modern technologies to develop web and mobile applications. I am interested in DevOps, distributed software architectures, team management, data analysis, automation, and using generative AI to turn technical information into clear decisions.
 
