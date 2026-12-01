@@ -541,7 +541,7 @@
       <path class="edge" d="M-108 0H108"/>
     </g>
   </g>
-  <g aria-label="CarefreeHarp" transform="translate(272.7 29.3) scale(.945 1.053) skewX(-3)" fill="#fff2d3" fill-rule="evenodd">
+  <g aria-label="CarefreeHarp" transform="translate(272.7 45.3) scale(.945 1.053) skewX(-3)" fill="#fff2d3" fill-rule="evenodd">
     <use xlink:href="#name-C"/>
     <use xlink:href="#name-a" x="65"/>
     <use xlink:href="#name-r" x="116"/>
