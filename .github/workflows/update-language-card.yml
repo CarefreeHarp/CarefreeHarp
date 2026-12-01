@@ -1,4 +1,4 @@
-name: Update profile charts
+name: Update language card
 
 on:
   schedule:
@@ -17,16 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate profile charts
+      - name: Generate language card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_language_card.py
-      - name: Commit updated charts
+      - name: Commit updated language card
         run: |
-          git add assets/language-breakdown.svg assets/commit-weekdays.svg
+          git add assets/language-breakdown.svg
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: update profile charts"
+            git commit -m "chore: update language card"
             git push
           fi
