@@ -39,6 +39,15 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
 ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge)
+![Transloco](https://img.shields.io/badge/Transloco-3F51B5?style=for-the-badge)
+![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+![MapLibre GL JS](https://img.shields.io/badge/MapLibre%20GL%20JS-315C91?style=for-the-badge&logo=maplibre&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-478523?style=for-the-badge&logo=springsecurity&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-303030?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Spring Data JPA](https://img.shields.io/badge/Spring%20Data%20JPA-478523?style=for-the-badge&logo=spring&logoColor=white)
+![H2](https://img.shields.io/badge/H2-174A7E?style=for-the-badge)
+![Wompi](https://img.shields.io/badge/Wompi-5A34B9?style=for-the-badge)
 
 ### Data, Analytics & Automation
 
@@ -46,6 +55,18 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 ![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
 ![SQL](https://img.shields.io/badge/Advanced%20SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Apache ECharts](https://img.shields.io/badge/Apache%20ECharts-AA344D?style=for-the-badge&logo=apacheecharts&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini%20API-4557AC?style=for-the-badge&logo=googlegemini&logoColor=white)
+
+### Testing & Deployment
+
+![JUnit](https://img.shields.io/badge/JUnit-247D70?style=for-the-badge&logo=junit5&logoColor=white)
+![Mockito](https://img.shields.io/badge/Mockito-4D762A?style=for-the-badge)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-176BC0?style=for-the-badge&logo=githubactions&logoColor=white)
+![Firebase Hosting](https://img.shields.io/badge/Firebase%20Hosting-DD2C00?style=for-the-badge&logo=firebase&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-136FA8?style=for-the-badge&logo=docker&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-A82952?style=for-the-badge&logo=apachemaven&logoColor=white)
+![Render](https://img.shields.io/badge/Render-2E2544?style=for-the-badge&logo=render&logoColor=white)
 
 ### Version Control & Collaboration
 
@@ -57,7 +78,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 - I work with branch rules that require pull requests and restrict force pushes on `develop` and `main`. I use semantic commit prefixes such as `[Feat]`, `[Fix]` and `[CI]` to make the history easier to scan.
 - I use SSH to authenticate to GitHub and sign my commits. GitHub verified my signature on the commit that added Wompi payments. [Verified commit](https://github.com/CarefreeHarp/Hotel-Management-System-Angular/commit/970a3e18fd84e5f0c7767efb475a5f9daaf58854)
 
-### Atlan Suites · Hotel Management System
+## Atlan Suites · Hotel Management System
 
 Guests can check room availability, get a quote and pay for a reservation. Hotel staff can manage bookings and review financial reports. [Project repository](https://github.com/CarefreeHarp/Hotel-Management-System-Angular)
 
