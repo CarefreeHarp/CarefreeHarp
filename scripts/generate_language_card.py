@@ -1,13 +1,14 @@
-"""Generate language and pull request charts for the GitHub profile."""
+"""Generate language and commit weekday charts for the GitHub profile."""
 
 from collections import Counter
+from datetime import datetime
 from html import escape
-from math import tau
 import json
 import os
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 
 USERNAME = "CarefreeHarp"
@@ -107,66 +108,54 @@ def render_chart(shares: list[tuple[str, float]]) -> str:
 '''
 
 
-# These public search qualifiers partition the author's pull requests by outcome.
-PR_OUTCOMES = (
-    ("Merged", "is:merged", ACCENT),
-    ("Open", "is:open", "#ffc1aa"),
-    ("Closed without merge", "is:closed is:unmerged", "#de4b69"),
-)
+WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 
-def collect_pull_requests() -> dict[str, int]:
-    counts = {}
-    for label, qualifier, _ in PR_OUTCOMES:
-        query = f"is:pr is:public author:{USERNAME} {qualifier}"
-        params = urlencode({"q": query, "per_page": 1})
-        result = get_json(f"https://api.github.com/search/issues?{params}")
-        if result["incomplete_results"]:
-            raise RuntimeError(f"GitHub returned a partial count for {label}")
-        counts[label] = result["total_count"]
-    return counts
+def collect_commit_weekdays() -> Counter:
+    params = urlencode({"q": f"author:{USERNAME} is:public", "sort": "author-date",
+                        "order": "desc", "per_page": 100})
+    result = get_json(f"https://api.github.com/search/commits?{params}")
+    if result["incomplete_results"]:
+        raise RuntimeError("GitHub returned an incomplete commit search")
+    bogota = ZoneInfo("America/Bogota")
+    dates = (datetime.fromisoformat(item["commit"]["author"]["date"].replace("Z", "+00:00"))
+             for item in result["items"] if not item["repository"]["private"])
+    return Counter(date.astimezone(bogota).weekday() for date in dates)
 
 
-def render_pull_requests(counts: dict[str, int]) -> str:
-    total = sum(counts.values())
-    circumference = tau * 47
-    offset = 0
-    arcs, legend = [], []
-    for index, (label, _, color) in enumerate(PR_OUTCOMES):
-        count = counts[label]
-        if count:
-            length = circumference * count / total
-            arcs.append(f'<circle r="47" stroke="{color}" '
-                        f'stroke-dasharray="{length:.4f} {circumference:.4f}" '
-                        f'stroke-dashoffset="{-offset:.4f}"/>')
-            offset += length
-        y = 89 + 32 * index
-        legend.append(f'''  <g transform="translate(151 {y})">
-    <circle cx="4" cy="-4" r="3.5" fill="{color}"/>
-    <text x="15" class="label">{label}</text>
-    <text x="173" class="value">{count}</text>
+def render_commit_weekdays(counts: Counter) -> str:
+    peak = max(counts.values(), default=0) or 1
+    bars = []
+    for index, day in enumerate(WEEKDAYS):
+        count = counts[index]
+        x, height = 34 + index * 45, 89 * count / peak
+        bars.append(f'''  <g transform="translate({x} 0)">
+    <title>{day} · {count} commits</title>
+    <rect x="-11" y="{158-height:.2f}" width="22" height="{height:.2f}" rx="3" fill="url(#bar)"/>
+    <text class="value" y="{151-height:.2f}">{count}</text>
+    <text class="label" y="177">{day}</text>
   </g>''')
-    description = ", ".join(f"{counts[label]} {label.lower()}" for label, _, _ in PR_OUTCOMES)
+    description = ", ".join(f"{day} {counts[i]}" for i, day in enumerate(WEEKDAYS))
+    sample = sum(counts.values())
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
-  <title id="title">Pull Requests</title>
-  <desc id="desc">Public pull requests authored by {USERNAME}. {description}.</desc>
+  <title id="title">Commits by Weekday</title>
+  <desc id="desc">The latest {sample} public commits indexed by GitHub for {USERNAME}, grouped by author date in Bogotá. {description}.</desc>
+  <defs><linearGradient id="bar" x2="0" y2="1">
+    <stop stop-color="{ACCENT}"/><stop offset="1" stop-color="#c74761"/>
+  </linearGradient></defs>
   <style>
     text {{ font-family: Arial, Helvetica, sans-serif; }}
     .label {{ fill: #fff0d4; font-size: 11px; font-weight: 600; }}
-    .value {{ fill: #ffe1d8; font: 10px monospace; text-anchor: end; }}
+    .value {{ fill: #ffe1d8; font: 10px monospace; }}
   </style>
   {card_frame(340, 200)}
-  <text x="15" y="28" fill="#fff0d4" font-size="21" font-weight="700">Pull Requests</text>
-  <text x="15" y="43" fill="#ffe1d8" font-size="10.5">Authored across public repositories</text>
-  <g transform="translate(77 119) rotate(-90)" fill="none" stroke-width="9">
-    <circle r="47" stroke="#792939"/>
-    {chr(10).join(arcs)}
-  </g>
+  <text x="15" y="28" fill="#fff0d4" font-size="21" font-weight="700">Commits by Weekday</text>
+  <text x="15" y="43" fill="#ffe1d8" font-size="10.5">Last {sample} public commits · Bogotá time</text>
+  <path d="M15 99h310M15 129h310" fill="none" stroke="#792939" stroke-dasharray="2 4"/>
+  <path d="M15 158h310" stroke="#a13a50"/>
   <g text-anchor="middle">
-    <text x="77" y="121" fill="#fff0d4" font-size="21" font-weight="700">{total}</text>
-    <text x="77" y="137" fill="#ffe1d8" font-size="10.5">total PRs</text>
+{chr(10).join(bars)}
   </g>
-{chr(10).join(legend)}
 </svg>
 '''
 
@@ -174,11 +163,11 @@ def render_pull_requests(counts: dict[str, int]) -> str:
 def main() -> None:
     repositories = public_repositories()
     languages = render_card(collect_languages(repositories))
-    pull_requests = render_pull_requests(collect_pull_requests())
+    weekdays = render_commit_weekdays(collect_commit_weekdays())
     assets = Path("assets")
     assets.mkdir(parents=True, exist_ok=True)
     (assets / "language-breakdown.svg").write_text(languages, encoding="utf-8")
-    (assets / "pull-requests.svg").write_text(pull_requests, encoding="utf-8")
+    (assets / "commit-weekdays.svg").write_text(weekdays, encoding="utf-8")
 
 
 if __name__ == "__main__":

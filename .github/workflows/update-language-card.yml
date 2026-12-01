@@ -23,7 +23,7 @@ jobs:
         run: python scripts/generate_language_card.py
       - name: Commit updated charts
         run: |
-          git add assets/language-breakdown.svg assets/pull-requests.svg
+          git add assets/language-breakdown.svg assets/commit-weekdays.svg
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -79,7 +79,7 @@ Systems Engineering student at Pontificia Universidad Javeriana with experience 
 </p>
 
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Apublic+author%3ACarefreeHarp"><img width="374" height="220" src="assets/pull-requests.svg" alt="Outcomes of my public pull requests" /></a>
+  <a href="https://github.com/search?q=author%3ACarefreeHarp+is%3Apublic&amp;type=commits&amp;s=author-date&amp;o=desc"><img width="374" height="220" src="assets/commit-weekdays.svg" alt="My recent public commits by weekday in Bogotá" /></a>
 </p>
 
 <h2 align="center"><img src="assets/section-mark.svg" width="23" height="23" alt="" /> Knowledge <img src="assets/section-mark.svg" width="23" height="23" alt="" /></h2>

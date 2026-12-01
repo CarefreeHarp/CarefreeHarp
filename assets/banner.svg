@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
 <title id="title">CarefreeHarp — Daniel Ramírez</title>
-<desc id="desc">Three scarlet rune rings tip front to back around a calligraphic code symbol. Embers rise into a garnet sky.</desc>
+<desc id="desc">Three turning rune rings cross in front of a calligraphic code symbol. Embers rise and fall across a garnet sky, briefly interrupted by horizontal interference.</desc>
 <defs>
   <linearGradient id="sky" x2=".88" y2="1"><stop stop-color="#120a1a"/><stop offset=".32" stop-color="#360c24"/><stop offset=".58" stop-color="#661025"/><stop offset="1" stop-color="#170b1c"/></linearGradient>
   <radialGradient id="fire"><stop stop-color="#ff7544" stop-opacity=".93"/><stop offset=".24" stop-color="#ff3b35" stop-opacity=".63"/><stop offset=".65" stop-color="#d81238" stop-opacity=".26"/><stop offset="1" stop-color="#a20033" stop-opacity="0"/></radialGradient>
@@ -21,6 +21,22 @@
     <use xlink:href="#slash"/>
     <use xlink:href="#angle" transform="translate(13) scale(-1 1)"/>
   </g>
+  <mask id="mark-ink" maskUnits="userSpaceOnUse" x="-54" y="-28" width="108" height="56">
+    <use xlink:href="#scribe-code" transform="scale(2.42)" fill="white"/>
+  </mask>
+  <g id="falling-ember" transform="rotate(180)">
+    <path d="M0-2 Q2.4 1 0 16 Q-2.2 3 0-2Z" fill="url(#tail)"/>
+    <ellipse rx="1.1" ry="1.7" fill="currentColor"/>
+  </g>
+  <filter id="signal-tear" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="448" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".0002 .11" numOctaves="1" seed="19"/>
+    <!-- Shift horizontal slices without any vertical displacement. -->
+    <feColorMatrix type="matrix" values="2 0 0 0 -.5   0 0 0 0 .5   0 0 0 0 0   0 0 0 0 1" result="offsets"/>
+    <feDisplacementMap in="SourceGraphic" in2="offsets" scale="31" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <pattern id="scan-lines" patternUnits="userSpaceOnUse" width="8" height="5">
+    <path d="M0 .5H8" stroke="#ffb48f" stroke-opacity=".4"/><path d="M0 3.5H8" stroke="#22091a" stroke-opacity=".65"/>
+  </pattern>
   <path id="thorn" d="M-3.5-7-1.1-5.2-1.6-.8.8-3.4 5-.8 4.6.1-.9 3-1.2 5.4.7 6.4-1.8 7.4-3.9 5.7-3-4.8-4.4-6Zm2 8.9L2.7-.5.5-1.7Z" fill-rule="evenodd"/>
   <path id="ash" d="M-5.4 4.8-.2-6.9 1.5-6.2 3.2 2.7 5.4 5.1 3.8 6.5 1.2 4.5.7 1.2-2.2 1.7-3.6 5.3-5 6.2Zm3.8-5 2.1-.5L0-3.4Z" fill-rule="evenodd"/>
   <path id="hook" d="M-4.9-3.9-2.9-6.2-.4-3.2 2.2-5.1 4.9-2.3 3.5 3.2 1.5 6.3-1.1 7.2.5 4.6 2.6-1.8 1-3-1.1-1.4-2.3 3.8-4.6 5-3.1-2.5Z"/>
@@ -184,16 +200,16 @@
 </defs>
 <style>
   /* Each ring pivots around a fixed diameter. Its lettering is part of the same plane. */
-  .outer-ring { --phase:-1.55s; color:#ff665d }
-  .middle-ring { --phase:-7.15s; color:#ff6458 }
-  .inner-ring { --phase:-12.2s; color:#ff8573 }
+  .outer-ring { --phase:calc(-1.55s / 1.15); color:#ff665d }
+  .middle-ring { --phase:calc(-7.15s / 1.15); color:#ff6458 }
+  .inner-ring { --phase:calc(-12.2s / 1.15); color:#ff8573 }
   .tilt { transform-origin:0 0; animation:tip var(--turn) linear var(--phase) infinite }
   @keyframes tip {
     from { transform:perspective(820px) rotateX(0deg) }
     to { transform:perspective(820px) rotateX(360deg) }
   }
 
-  /* Swap the upper and lower semicircles at each half-turn to preserve depth around the code mark. */
+  /* Swap the near and far lighting as each ring turns over. */
   .rear { --side:rear-side; --edge-light:.55; clip-path:url(#upper) }
   .front { --side:front-side; --edge-light:1; clip-path:url(#lower) }
   .rear,.front { animation:var(--side) var(--turn) step-end var(--phase) infinite,
@@ -203,9 +219,15 @@
   @keyframes depth-light { 0%,50%,100% { opacity:.82 } 25%,75% { opacity:var(--edge-light) } }
 
   /* The fine rim catches light when the plane is exactly edge-on. */
-  .edge { fill:none; stroke:currentColor; stroke-width:1.1; opacity:0;
+  .edge { fill:none; stroke:currentColor; stroke-width:1.9; opacity:0;
           animation:edge-light var(--turn) linear var(--phase) infinite }
-  @keyframes edge-light { 0%,24%,26%,74%,76%,100% { opacity:0 } 25%,75% { opacity:.84 } }
+  @keyframes edge-light { 0%,24%,26%,74%,76%,100% { opacity:0 } 25%,75% { opacity:1 } }
+  .ink-crossing { fill:none; stroke:#27091b; stroke-width:16; opacity:.93 }
+  .ink-crossing .edge { stroke:#27091b; stroke-width:5 }
+  .broadcast { animation:signal 17s step-end infinite }
+  .scan { opacity:0; animation:tracking 17s linear infinite }
+  @keyframes signal { 0%,35.7%,100% { filter:none } 34% { filter:url(#signal-tear) } }
+  @keyframes tracking { 0%,33.8%,36%,100% { opacity:0 } 34.3% { opacity:.42 } 35.4% { opacity:.2 } }
   .halo { animation: breathe 4s ease-in-out infinite alternate }
   @keyframes breathe { from { opacity:.48 } to { opacity:1 } }
   .spark { animation: lift var(--time) linear var(--delay) infinite }
@@ -218,10 +240,11 @@
   }
   @media (prefers-reduced-motion:reduce) {
     .tilt,.front,.rear,.edge { animation-play-state:paused }
-    .spark,.halo { animation:none }
+    .spark,.halo,.broadcast,.scan { animation:none }
   }
 </style>
 <g clip-path="url(#frame)">
+<g class="broadcast">
   <rect width="1080" height="448" fill="url(#sky)"/>
   <ellipse cx="40" cy="405" rx="360" ry="165" fill="url(#sea)"/>
   <ellipse cx="1010" cy="51" rx="245" ry="145" fill="url(#sea)" opacity=".55"/>
@@ -576,8 +599,168 @@
   <g transform="translate(866.7 341.0)"><g class="spark" style="--start:119.0px;--end:-128.9px;--bend:-15.4px;--drift:-29.6px;--time:3.94s;--delay:-1.96s"><g transform="rotate(-9.8)">
     <path d="M0 -2Q3.4 1 0 13.0Q-3.4 3 0 -2Z" fill="url(#tail)"/><ellipse rx="1.82" ry="3.15" fill="#ffe0a3"/>
   </g></g></g>
-  <g transform="translate(540 304)" style="--turn:18s">
+  <!-- Falling embers are drawn behind the lettering. -->
+  <g opacity=".84">
+    <g transform="translate(13.2 61.3)"><g class="spark" style="--start:-81.9px;--end:88.7px;--bend:2.6px;--drift:5.6px;--time:4.90s;--delay:-2.84s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-3.4) scale(1.14)"/>
+    </g></g>
+    <g transform="translate(46.1 49.7)"><g class="spark" style="--start:-72.3px;--end:78.3px;--bend:-5.0px;--drift:13.1px;--time:4.54s;--delay:-1.60s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(12.3) scale(0.79)"/>
+    </g></g>
+    <g transform="translate(53.1 43.3)"><g class="spark" style="--start:-58.9px;--end:63.8px;--bend:8.1px;--drift:9.3px;--time:4.56s;--delay:-0.69s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(-5.4) scale(0.69)"/>
+    </g></g>
+    <g transform="translate(76.7 20.7)"><g class="spark" style="--start:-36.8px;--end:39.8px;--bend:-13.6px;--drift:-33.8px;--time:4.52s;--delay:-1.93s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-12.9) scale(1.04)"/>
+    </g></g>
+    <g transform="translate(108.7 117.3)"><g class="spark" style="--start:-139.8px;--end:151.4px;--bend:14.0px;--drift:-4.5px;--time:4.44s;--delay:-2.11s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-15.7) scale(1.05)"/>
+    </g></g>
+    <g transform="translate(127.7 42.0)"><g class="spark" style="--start:-60.9px;--end:66.0px;--bend:-0.1px;--drift:12.6px;--time:4.81s;--delay:-4.73s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(19.9) scale(0.77)"/>
+    </g></g>
+    <g transform="translate(152.4 22.5)"><g class="spark" style="--start:-47.0px;--end:50.9px;--bend:2.6px;--drift:8.9px;--time:4.08s;--delay:-3.42s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-13.1) scale(1.03)"/>
+    </g></g>
+    <g transform="translate(178.6 19.6)"><g class="spark" style="--start:-37.6px;--end:40.8px;--bend:12.4px;--drift:26.6px;--time:4.96s;--delay:-3.45s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(7.0) scale(0.69)"/>
+    </g></g>
+    <g transform="translate(201.3 83.5)"><g class="spark" style="--start:-96.2px;--end:104.3px;--bend:-18.0px;--drift:19.7px;--time:5.58s;--delay:-1.54s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(6.2) scale(0.85)"/>
+    </g></g>
+    <g transform="translate(230.6 45.3)"><g class="spark" style="--start:-56.4px;--end:61.1px;--bend:-6.2px;--drift:-9.2px;--time:3.84s;--delay:-3.67s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(5.9) scale(0.98)"/>
+    </g></g>
+    <g transform="translate(237.0 37.5)"><g class="spark" style="--start:-61.3px;--end:66.4px;--bend:-7.0px;--drift:-13.1px;--time:5.26s;--delay:-2.00s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(4.0) scale(1.16)"/>
+    </g></g>
+    <g transform="translate(268.9 23.0)"><g class="spark" style="--start:-38.7px;--end:41.9px;--bend:14.0px;--drift:5.9px;--time:4.14s;--delay:-1.37s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-21.6) scale(0.79)"/>
+    </g></g>
+    <g transform="translate(301.0 72.7)"><g class="spark" style="--start:-87.3px;--end:94.6px;--bend:-9.1px;--drift:-15.3px;--time:4.59s;--delay:-6.13s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-16.5) scale(0.94)"/>
+    </g></g>
+    <g transform="translate(309.0 59.5)"><g class="spark" style="--start:-71.6px;--end:77.6px;--bend:4.8px;--drift:5.7px;--time:4.45s;--delay:-5.14s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(13.0) scale(0.96)"/>
+    </g></g>
+    <g transform="translate(330.6 57.4)"><g class="spark" style="--start:-73.8px;--end:79.9px;--bend:6.5px;--drift:32.9px;--time:3.18s;--delay:-2.79s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(8.8) scale(0.72)"/>
+    </g></g>
+    <g transform="translate(361.5 53.0)"><g class="spark" style="--start:-64.7px;--end:70.1px;--bend:-18.9px;--drift:29.1px;--time:3.67s;--delay:-6.06s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(0.0) scale(1.03)"/>
+    </g></g>
+    <g transform="translate(377.7 94.5)"><g class="spark" style="--start:-115.8px;--end:125.5px;--bend:-5.4px;--drift:-17.0px;--time:5.24s;--delay:-3.13s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(11.4) scale(1.03)"/>
+    </g></g>
+    <g transform="translate(408.5 36.6)"><g class="spark" style="--start:-45.4px;--end:49.1px;--bend:3.7px;--drift:-9.9px;--time:4.03s;--delay:-1.38s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(3.6) scale(1.18)"/>
+    </g></g>
+    <g transform="translate(434.3 31.4)"><g class="spark" style="--start:-44.0px;--end:47.6px;--bend:5.6px;--drift:16.7px;--time:5.80s;--delay:-2.65s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-16.6) scale(0.73)"/>
+    </g></g>
+    <g transform="translate(452.9 16.9)"><g class="spark" style="--start:-39.6px;--end:42.9px;--bend:14.5px;--drift:2.7px;--time:4.97s;--delay:-0.67s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(15.7) scale(1.22)"/>
+    </g></g>
+    <g transform="translate(472.2 106.1)"><g class="spark" style="--start:-117.9px;--end:127.7px;--bend:-13.6px;--drift:-11.4px;--time:5.83s;--delay:-5.40s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(8.2) scale(0.60)"/>
+    </g></g>
+    <g transform="translate(504.3 33.4)"><g class="spark" style="--start:-49.6px;--end:53.7px;--bend:13.4px;--drift:-7.5px;--time:4.00s;--delay:-1.09s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-2.8) scale(1.00)"/>
+    </g></g>
+    <g transform="translate(527.2 13.4)"><g class="spark" style="--start:-32.4px;--end:35.1px;--bend:-2.3px;--drift:8.3px;--time:4.15s;--delay:-3.84s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(7.7) scale(1.21)"/>
+    </g></g>
+    <g transform="translate(543.5 31.9)"><g class="spark" style="--start:-53.9px;--end:58.4px;--bend:-15.9px;--drift:33.2px;--time:3.35s;--delay:-4.10s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(8.1) scale(0.61)"/>
+    </g></g>
+    <g transform="translate(578.5 76.1)"><g class="spark" style="--start:-84.3px;--end:91.3px;--bend:-4.3px;--drift:28.7px;--time:4.84s;--delay:-5.38s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-6.0) scale(0.94)"/>
+    </g></g>
+    <g transform="translate(592.1 48.5)"><g class="spark" style="--start:-68.0px;--end:73.6px;--bend:7.3px;--drift:-3.9px;--time:5.76s;--delay:-2.49s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(-15.2) scale(0.73)"/>
+    </g></g>
+    <g transform="translate(614.4 42.6)"><g class="spark" style="--start:-57.4px;--end:62.2px;--bend:-15.2px;--drift:-19.8px;--time:4.66s;--delay:-1.02s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-15.0) scale(0.98)"/>
+    </g></g>
+    <g transform="translate(639.4 26.8)"><g class="spark" style="--start:-39.2px;--end:42.5px;--bend:16.2px;--drift:-0.4px;--time:4.93s;--delay:-6.12s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-17.7) scale(0.69)"/>
+    </g></g>
+    <g transform="translate(666.0 74.0)"><g class="spark" style="--start:-95.6px;--end:103.6px;--bend:-12.7px;--drift:-19.0px;--time:5.49s;--delay:-4.84s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-19.4) scale(0.79)"/>
+    </g></g>
+    <g transform="translate(682.3 21.4)"><g class="spark" style="--start:-44.5px;--end:48.2px;--bend:1.7px;--drift:-27.9px;--time:5.71s;--delay:-1.78s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-9.7) scale(1.20)"/>
+    </g></g>
+    <g transform="translate(723.9 32.5)"><g class="spark" style="--start:-41.2px;--end:44.6px;--bend:-0.1px;--drift:9.7px;--time:5.09s;--delay:-6.08s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(7.1) scale(1.13)"/>
+    </g></g>
+    <g transform="translate(736.7 42.6)"><g class="spark" style="--start:-67.2px;--end:72.8px;--bend:15.3px;--drift:-23.0px;--time:5.13s;--delay:-4.70s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(3.4) scale(1.11)"/>
+    </g></g>
+    <g transform="translate(760.8 71.5)"><g class="spark" style="--start:-94.9px;--end:102.8px;--bend:-2.5px;--drift:13.4px;--time:4.70s;--delay:-4.03s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(8.9) scale(0.68)"/>
+    </g></g>
+    <g transform="translate(776.4 52.9)"><g class="spark" style="--start:-72.7px;--end:78.8px;--bend:15.9px;--drift:23.7px;--time:3.36s;--delay:-2.58s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-11.6) scale(0.64)"/>
+    </g></g>
+    <g transform="translate(805.0 17.2)"><g class="spark" style="--start:-41.9px;--end:45.4px;--bend:-4.6px;--drift:9.5px;--time:4.34s;--delay:-1.27s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(12.2) scale(0.96)"/>
+    </g></g>
+    <g transform="translate(841.3 46.9)"><g class="spark" style="--start:-68.2px;--end:73.9px;--bend:-7.6px;--drift:11.2px;--time:3.96s;--delay:-4.10s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(3.9) scale(0.69)"/>
+    </g></g>
+    <g transform="translate(858.6 113.1)"><g class="spark" style="--start:-121.6px;--end:131.7px;--bend:14.9px;--drift:-8.0px;--time:3.91s;--delay:-0.44s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-20.1) scale(1.00)"/>
+    </g></g>
+    <g transform="translate(888.9 10.5)"><g class="spark" style="--start:-33.6px;--end:36.4px;--bend:-0.7px;--drift:-12.5px;--time:3.78s;--delay:-4.70s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(11.8) scale(0.84)"/>
+    </g></g>
+    <g transform="translate(906.4 21.9)"><g class="spark" style="--start:-38.7px;--end:41.9px;--bend:8.4px;--drift:-20.2px;--time:5.18s;--delay:-3.15s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(-6.9) scale(0.62)"/>
+    </g></g>
+    <g transform="translate(923.1 40.8)"><g class="spark" style="--start:-56.3px;--end:61.0px;--bend:10.7px;--drift:-8.5px;--time:5.78s;--delay:-2.91s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(-20.5) scale(0.78)"/>
+    </g></g>
+    <g transform="translate(950.8 96.5)"><g class="spark" style="--start:-117.8px;--end:127.7px;--bend:3.0px;--drift:30.1px;--time:5.65s;--delay:-0.84s">
+      <use xlink:href="#falling-ember" color="#ffe0a3" transform="rotate(22.5) scale(1.11)"/>
+    </g></g>
+    <g transform="translate(984.3 29.2)"><g class="spark" style="--start:-38.0px;--end:41.1px;--bend:-8.7px;--drift:23.1px;--time:5.03s;--delay:-5.73s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(11.3) scale(0.89)"/>
+    </g></g>
+    <g transform="translate(1002.0 53.9)"><g class="spark" style="--start:-75.6px;--end:81.9px;--bend:-4.5px;--drift:-31.5px;--time:4.01s;--delay:-2.73s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-5.9) scale(1.17)"/>
+    </g></g>
+    <g transform="translate(1026.5 40.9)"><g class="spark" style="--start:-62.0px;--end:67.1px;--bend:16.4px;--drift:3.3px;--time:4.66s;--delay:-1.42s">
+      <use xlink:href="#falling-ember" color="#ffc477" transform="rotate(6.8) scale(0.90)"/>
+    </g></g>
+    <g transform="translate(1035.7 111.7)"><g class="spark" style="--start:-135.1px;--end:146.4px;--bend:-8.7px;--drift:1.4px;--time:4.78s;--delay:-5.15s">
+      <use xlink:href="#falling-ember" color="#ff8d5c" transform="rotate(10.6) scale(0.80)"/>
+    </g></g>
+    <g transform="translate(1071.1 23.7)"><g class="spark" style="--start:-39.0px;--end:42.3px;--bend:0.4px;--drift:-18.1px;--time:4.35s;--delay:-2.17s">
+      <use xlink:href="#falling-ember" color="#ff9360" transform="rotate(-3.6) scale(1.00)"/>
+    </g></g>
+  </g>
+  <g transform="translate(540 304)" style="--turn:calc(18s / 1.15)">
     <ellipse rx="170" ry="134" fill="url(#penumbra)"/>
+    <g transform="scale(2.42)" aria-label="&lt;/&gt;">
+      <use xlink:href="#scribe-code" fill="#ff3e46" opacity=".48" filter="url(#ink-glow)"/>
+      <use xlink:href="#scribe-code" fill="url(#vermilion)" stroke="#691e37" stroke-width=".85" paint-order="stroke"/>
+    </g>
+    <!-- Darken only the ink covered by a passing band, including its fine edge-on silhouette. -->
+    <g class="ink-crossing" mask="url(#mark-ink)">
+      <g class="outer-ring" transform="rotate(-10)">
+        <g class="tilt"><circle r="125"/></g>
+        <path class="edge" d="M-133 0H133"/>
+      </g>
+      <g class="middle-ring" transform="rotate(62)">
+        <g class="tilt"><circle r="112"/></g>
+        <path class="edge" d="M-120 0H120"/>
+      </g>
+      <g class="inner-ring" transform="rotate(-48)">
+        <g class="tilt"><circle r="100"/></g>
+        <path class="edge" d="M-108 0H108"/>
+      </g>
+    </g>
     <!-- Rear halves of the three rings. -->
     <g class="outer-ring" transform="rotate(-10)">
       <g class="tilt"><use class="rear" xlink:href="#outer"/></g>
@@ -587,10 +770,6 @@
     </g>
     <g class="inner-ring" transform="rotate(-48)">
       <g class="tilt"><use class="rear" xlink:href="#inner"/></g>
-    </g>
-    <g transform="scale(2.42)" aria-label="&lt;/&gt;">
-      <use xlink:href="#scribe-code" fill="#ff3e46" opacity=".48" filter="url(#ink-glow)"/>
-      <use xlink:href="#scribe-code" fill="url(#vermilion)" stroke="#691e37" stroke-width=".85" paint-order="stroke"/>
     </g>
     <!-- Front halves of the three rings. -->
     <g class="outer-ring" transform="rotate(-10)">
@@ -624,5 +803,7 @@
   <text x="540" y="165" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#ffdbac">Daniel Ramírez</text>
 </g>
 <g fill="#d98d74"><path d="M325 152h52v1h-52z M703 152h52v1h-52z"/><path d="m382 152 4-3 4 3-4 3z M690 152l4-3 4 3-4 3z"/></g>
+</g>
+<rect class="scan" width="1080" height="448" fill="url(#scan-lines)"/>
 </g>
 </svg>
